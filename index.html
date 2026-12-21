@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>CRUNCHY LAB — 真实脆皮捏捏</title>
+<title>CRUNCHY LAB × BEAD STUDIO</title>
 <style>
   :root{
     --ink:#2c2a26; --muted:#7d7a70; --line:rgba(60,58,50,.16);
@@ -173,6 +173,152 @@
     .actions button{min-height:42px;padding:0 16px}
     .status .hint{display:none}
   }
+  /* ---------- BEAD STUDIO ---------- */
+  .wrap{max-width:1240px}
+  #beadView{overflow-y:auto}
+  .studio{width:100%;display:flex;flex-direction:column;gap:10px;padding-top:10px}
+  .studio-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .studio-head .ttl{font-family:Georgia,"Songti SC",serif;letter-spacing:.3em;font-size:15px;font-weight:600}
+  .studio-head .ttl small{display:block;font-family:inherit;letter-spacing:.18em;font-size:10.5px;color:var(--muted);margin-top:2px;font-weight:400}
+  .seg{display:flex;background:rgba(255,255,255,.5);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;letter-spacing:.12em;
+    padding:6px 14px;border-radius:999px;cursor:pointer;min-height:34px}
+  .seg button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);font-weight:600}
+  .studio-main{display:grid;grid-template-columns:52px minmax(0,1fr) 300px;gap:12px;align-items:start}
+  .toolbar{display:flex;flex-direction:column;gap:6px}
+  .toolbar button,.panel button,.panel select,.panel input[type=text],.panel input[type=number]{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+    font-family:inherit;font-size:13px;cursor:pointer}
+  .toolbar button{min-height:44px;padding:4px 2px;font-size:12px;letter-spacing:.05em;line-height:1.25}
+  .toolbar button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);font-weight:600;border-color:var(--btn)}
+  .toolbar button:disabled,.panel button:disabled{opacity:.38;cursor:default}
+  .board-box{position:relative;border-radius:18px;overflow:hidden;
+    box-shadow:0 18px 44px rgba(60,55,40,.22),0 3px 10px rgba(60,55,40,.16);background:#e9e6da}
+  #boardCanvas{display:block;width:100%;height:min(64dvh,640px);min-height:340px;touch-action:none;
+    user-select:none;-webkit-user-select:none;cursor:crosshair}
+  .board-bar[hidden]{display:none}
+  .board-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .board-bar .grow{flex:1}
+  .board-bar .studio-status{flex:1 1 190px}
+  .board-bar button{min-height:38px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:0 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  .board-bar button.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:600;letter-spacing:.1em;padding:0 22px}
+  .board-bar button:disabled{opacity:.38}
+  .board-bar input[type=range]{accent-color:var(--accent);width:130px}
+  .studio-status{font-size:13.5px;letter-spacing:.06em}
+  .studio-status .sub{color:var(--muted);font-size:12px;margin-left:8px}
+  .panel{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .panel .card{border:1px solid var(--line);background:rgba(255,255,255,.45);border-radius:16px;padding:12px}
+  .panel h3{margin:0 0 9px;font-size:11px;color:var(--muted);letter-spacing:.26em;font-weight:500}
+  .panel .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+  .panel button{min-height:38px;padding:0 13px;border-radius:999px}
+  .panel button[aria-pressed="true"]{background:rgba(255,255,255,.95);border-color:var(--ink);font-weight:600}
+  .panel button.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn);font-weight:600}
+  .panel select,.panel input[type=number],.panel input[type=text]{min-height:36px;padding:0 8px;cursor:auto}
+  .panel label{font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:5px;min-height:32px}
+  .panel input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+  .panel input[type=range]{accent-color:var(--accent);flex:1;min-width:90px}
+  .panel .note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:7px 0 0}
+  .panel .field{display:flex;align-items:center;gap:7px;margin:6px 0;font-size:12.5px}
+  .panel .field span{width:74px;flex:none;color:var(--muted)}
+  .panel .field select,.panel .field input{flex:1;min-width:0}
+  .tpl-row{display:flex;flex-wrap:wrap;gap:6px}
+  .tpl-row button{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 4px}
+  .tpl-row button canvas{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.65)}
+  .palette2{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-height:238px;overflow-y:auto;padding:2px}
+  .palette2 button{aspect-ratio:1;border-radius:50%;border:1px solid rgba(60,58,50,.22);cursor:pointer;padding:0;position:relative;min-height:0;
+    box-shadow:inset 0 -3px 5px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.55)}
+  .palette2 button::after{content:"";position:absolute;inset:35%;border-radius:50%;background:rgba(0,0,0,.2);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+  .palette2 button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px;background:none}
+  .mat-list{max-height:190px;overflow-y:auto;font-size:12.5px}
+  .mat-list .mi{display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px dashed rgba(60,58,50,.12)}
+  .mat-list .sw{width:15px;height:15px;border-radius:50%;flex:none;border:1px solid rgba(60,58,50,.25)}
+  .mat-list .mi b{margin-left:auto;font-variant-numeric:tabular-nums}
+  .mat-list .mi .pc{color:var(--muted);width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  .src-preview{display:none;gap:8px;margin-top:8px}
+  .src-preview.on{display:flex}
+  .src-preview figure{margin:0;flex:1;text-align:center;font-size:11px;color:var(--muted)}
+  .src-preview img,.src-preview canvas{width:100%;height:96px;object-fit:contain;background:rgba(255,255,255,.6);border-radius:10px;border:1px solid var(--line)}
+  .works-row{display:flex;flex-wrap:wrap;gap:8px}
+  .works-row .empty{font-size:12.5px;color:var(--muted)}
+  .works-row .work{border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:14px;padding:6px;width:86px;text-align:center}
+  .works-row .work img{width:72px;height:72px;object-fit:contain;border-radius:9px;background:#eceade;display:block;margin:0 auto}
+  .works-row .work span{display:block;font-size:11px;margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .works-row .work button{min-height:28px;padding:0 9px;font-size:11.5px}
+  .hidden-file{display:none}
+  @media (max-width:900px){
+    .studio-main{grid-template-columns:1fr}
+    .toolbar{flex-direction:row;flex-wrap:wrap;order:2}
+    .toolbar button{flex:1;min-width:56px;min-height:40px}
+    .board-col{order:1}
+    .panel{order:3}
+    #boardCanvas{height:min(52dvh,520px);min-height:300px}
+    .palette2{grid-template-columns:repeat(10,1fr)}
+  }
+
+  /* ---------- BEAD STUDIO 布局：色盘贴画布下方，次要功能底部折叠 ---------- */
+  .studio{max-width:900px;margin:0 auto}
+  .studio-main{display:flex;flex-direction:column;gap:10px}
+  .studio-main>*{min-width:0}
+  .board-col{min-width:0;width:100%}
+  .color-dock,.palette2{min-width:0}
+  #boardCanvas{height:min(58dvh,600px)}
+  .color-dock{margin-top:8px;border:1px solid var(--line);background:rgba(255,255,255,.5);
+    border-radius:16px;padding:8px 10px 9px}
+  .color-dock[hidden],.toolbar[hidden]{display:none}
+  .color-dock-head{display:flex;align-items:baseline;gap:10px;padding:0 2px 2px}
+  .color-dock-head .cl{font-size:11px;color:var(--muted);letter-spacing:.26em;flex:none}
+  .color-dock-head .cur{font-size:13.5px;font-weight:600;letter-spacing:.05em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .color-dock-head .ch{margin-left:auto;font-size:11.5px;color:var(--muted);letter-spacing:.06em;flex:none}
+  .palette2{position:relative;display:grid;grid-template-columns:none;grid-auto-flow:column;
+    grid-template-rows:repeat(2,40px);grid-auto-columns:40px;gap:7px;max-height:none;
+    overflow-x:auto;overflow-y:hidden;padding:6px 3px 5px;
+    scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .palette2 button{width:40px;height:40px;scroll-snap-align:start;transition:transform .12s}
+  .palette2 button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px;transform:scale(1.1);
+    box-shadow:0 4px 12px rgba(60,55,40,.35),inset 0 -3px 5px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.55)}
+  .toolbar{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .toolbar button{flex:1 1 64px;min-height:42px;border-radius:999px;font-size:13.5px;padding:0 8px}
+  .toolbar button#undoBtn2,.toolbar button#redoBtn{flex:.75 1 56px}
+  .panel{gap:8px;margin-top:4px}
+  .fold{border:1px solid var(--line);background:rgba(255,255,255,.4);border-radius:16px;overflow:hidden}
+  .fold-head{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;
+    font-family:inherit;cursor:pointer;padding:14px 16px;min-height:52px;text-align:left;color:var(--ink)}
+  .panel .fold-head{border-radius:0;padding:14px 16px;min-height:52px}
+  .fold-head .ft{font-size:14.5px;letter-spacing:.14em;font-weight:600;flex:none}
+  .fold-head .fd{font-size:12px;color:var(--muted);letter-spacing:.04em;flex:1;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fold-arrow{font-size:20px;line-height:1;color:var(--muted);flex:none;
+    transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .fold.open .fold-arrow{transform:rotate(90deg)}
+  .fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1)}
+  .fold.open .fold-body{grid-template-rows:1fr}
+  .fold-inner{overflow:hidden;min-height:0}
+  .fold-content{padding:2px 16px 16px}
+  .fold .collection{margin-top:0}
+  @media (prefers-reduced-motion:reduce){
+    .fold-body,.fold-arrow,.palette2 button{transition:none}
+  }
+  @media (max-width:900px){
+    #boardCanvas{height:min(45dvh,480px);min-height:280px}
+    .palette2{grid-template-columns:none}
+    .toolbar button{flex:1 1 58px}
+  }
+  @media (max-width:560px){
+    .studio-head{gap:6px}
+    .studio-head .ttl{font-size:13px}
+    .studio-head .ttl small{display:none}
+    .seg button{padding:5px 11px;font-size:12.5px;min-height:32px}
+    .fold-head{padding:12px 14px;min-height:48px}
+    .panel .fold-head{padding:12px 14px;min-height:48px}
+    .fold-content{padding:2px 14px 14px}
+  }
+  @media (max-width:420px){
+    .color-dock-head .ch{display:none}
+    .fold-head .fd{display:none}
+  }
 </style>
 </head>
 <body>
@@ -184,7 +330,7 @@
     </div>
     <nav class="modes" aria-label="玩法切换">
       <button id="modeSqueeze" aria-pressed="true">捏捏</button>
-      <button id="modeBead" aria-pressed="false">拼豆</button>
+      <button id="modeBead" aria-pressed="false">BEAD STUDIO</button>
     </nav>
     <div class="controls">
       <button id="bagBtn" aria-pressed="false" title="隔着透明袋捏">隔袋</button>
@@ -218,37 +364,206 @@
   </footer>
   </div>
 
-  <section id="beadView" hidden aria-label="拼豆">
-    <nav class="bead-templates" id="beadTemplates" aria-label="选择图案模板"></nav>
-    <div class="bead-main">
-      <div class="board-wrap">
-        <canvas id="boardCanvas" aria-label="拼豆钉板，点击或拖动放豆"></canvas>
-        <div class="bead-status"><span id="beadStatus">选个模板，照着底图放豆</span><span class="sub" id="beadSub"></span></div>
-        <div class="bead-progress"><i id="beadProgressFill"></i></div>
+  <section id="beadView" hidden aria-label="BEAD STUDIO 拼豆创作工作室">
+    <div class="studio">
+      <div class="studio-head">
+        <div class="ttl">BEAD STUDIO<small>FUSE BEAD CREATOR · 拼豆创作工作室</small></div>
+        <div class="seg" role="group" aria-label="阶段">
+          <button id="stageEdit" aria-pressed="true">编辑</button>
+          <button id="stageIron" aria-pressed="false">熨烫</button>
+          <button id="stageAfter" aria-pressed="false">成品</button>
+        </div>
+        <div class="seg" role="group" aria-label="查看方式">
+          <button id="viewPattern" aria-pressed="false">图纸</button>
+          <button id="viewPhysical" aria-pressed="true">实物</button>
+        </div>
       </div>
-      <aside class="bead-side">
-        <h3>颜色</h3>
-        <div class="palette" id="palette" aria-label="颜色盘"></div>
-        <div class="color-name">当前颜色 · <b id="colorName">草莓红</b></div>
-        <div class="bead-tools">
-          <button id="toolPlace" aria-pressed="true">放豆</button>
-          <button id="toolErase" aria-pressed="false">橡皮</button>
-          <button id="undoBtn" disabled>撤销</button>
-          <button id="clearBtn">清空</button>
+
+      <div class="studio-main">
+
+        <div class="board-col">
+          <div class="board-box"><canvas id="boardCanvas" aria-label="拼豆工作台：点击或拖动放豆，双指缩放"></canvas></div>
+          <div class="color-dock" id="colorDock">
+            <div class="color-dock-head"><span class="cl">颜色</span><span class="cur" id="curColorName">—</span><span class="ch">左右滑动选色</span></div>
+            <div class="palette2" id="palette2" aria-label="拼豆色卡，左右滑动选择颜色"></div>
+          </div>
+          <nav class="toolbar" id="toolBar" aria-label="编辑工具">
+            <button data-tool="brush" aria-pressed="true">放豆</button>
+            <button data-tool="erase" aria-pressed="false">橡皮</button>
+            <button data-tool="fill" aria-pressed="false">填充</button>
+            <button data-tool="pick" aria-pressed="false">吸管</button>
+            <button data-tool="select" aria-pressed="false">选区</button>
+            <button data-tool="pan" aria-pressed="false">移动</button>
+            <button id="undoBtn2" disabled>撤销</button>
+            <button id="redoBtn" disabled>重做</button>
+          </nav>
+          <div class="board-bar">
+            <span class="studio-status"><span id="studioStatus">选个图案，或导入你的图片</span><span class="sub" id="studioSub"></span></span>
+            <span class="grow"></span>
+            <button id="zoomOut" aria-label="缩小">−</button>
+            <button id="zoomFit">适应</button>
+            <button id="zoomIn" aria-label="放大">＋</button>
+          </div>
+          <div class="bead-progress" style="width:100%;margin-top:6px"><i id="studioProgress"></i></div>
+          <div class="board-bar" id="ironBar" hidden>
+            <button id="ironAuto" class="primary">自动熨烫</button>
+            <button id="ironPause" disabled>暂停</button>
+            <button id="ironReplay">重播</button>
+            <button id="ironCancel">取消熨烫</button>
+            <button id="ironFinish" class="primary" disabled>冷却揭纸</button>
+          </div>
+          <div class="board-bar" id="meltBar" hidden>
+            <span style="font-size:12.5px;color:var(--muted)">熔融程度</span>
+            <button data-melt="0">BEFORE</button>
+            <button data-melt="0.35">轻度</button>
+            <button data-melt="0.65">标准</button>
+            <button data-melt="1">深度</button>
+            <input id="meltSlider" type="range" min="0" max="100" value="100" aria-label="熔融程度滑块" />
+            <span id="meltVal" style="font-size:12.5px">100%</span>
+          </div>
+          <div class="board-bar" id="afterBar" hidden>
+            <button data-tilt="top" aria-pressed="true">俯视</button>
+            <button data-tilt="45" aria-pressed="false">45° 斜视</button>
+            <button data-tilt="side" aria-pressed="false">侧面厚度</button>
+            <button id="compareBtn" aria-pressed="false">前后对比</button>
+            <input id="compareSlider" type="range" min="5" max="95" value="50" aria-label="对比滑块" hidden />
+            <span style="font-size:12.5px;color:var(--muted)">旋转</span>
+            <input id="yawSlider" type="range" min="-180" max="180" value="0" aria-label="旋转作品" />
+            <button id="reIron">重新熨烫</button>
+            <button id="saveWork2" class="primary">保存作品</button>
+          </div>
         </div>
-        <div class="bead-actions">
-          <button id="ironBtn" class="primary" disabled>熨烫</button>
-          <button id="peelBtn" class="primary" disabled hidden>揭下收藏</button>
-          <button id="againBtn" hidden>再拼一个</button>
-        </div>
-      </aside>
-    </div>
-    <div class="collection">
-      <h3>我的收藏</h3>
-      <div class="collection-row" id="collectionRow"></div>
+
+        <aside class="panel">
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">导入图片 / 图纸识别</span><span class="fd">照片转图纸 · 现成图纸识别</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div class="seg" style="margin-bottom:8px">
+              <button id="impModeA" aria-pressed="true">普通图片转换</button>
+              <button id="impModeB" aria-pressed="false">现成图纸识别</button>
+            </div>
+            <input class="hidden-file" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+            <div class="row"><button id="pickFile" class="primary">选择图片</button><span id="fileName" style="font-size:12px;color:var(--muted)">JPG / PNG / WEBP</span></div>
+            <div id="impA">
+              <div class="field"><span>图纸宽度</span>
+                <select id="impWidth"><option>29</option><option>52</option><option>64</option><option>87</option><option>104</option><option>128</option><option value="custom">自定义</option></select>
+                <input id="impWidthCustom" type="number" min="8" max="160" value="40" hidden aria-label="自定义宽度" />
+              </div>
+              <div class="field"><span>图纸高度</span>
+                <select id="impHeightMode"><option value="auto">按比例自动</option><option value="manual">手动</option></select>
+                <input id="impHeight" type="number" min="8" max="160" value="40" hidden aria-label="手动高度" />
+              </div>
+              <div class="field"><span>最多颜色</span>
+                <select id="impColors"><option>8</option><option>12</option><option selected>16</option><option>24</option><option>32</option><option>48</option></select>
+              </div>
+              <label><input type="checkbox" id="optAlpha" checked />保留透明区域</label>
+              <label><input type="checkbox" id="optBg" />去除背景（边缘同色）</label>
+              <label><input type="checkbox" id="optOutline" checked />保留轮廓（增强对比）</label>
+              <label><input type="checkbox" id="optSmooth" checked />边缘平滑采样</label>
+              <label><input type="checkbox" id="optDither" />抖动算法（Floyd–Steinberg）</label>
+            </div>
+            <div id="impB" hidden>
+              <div class="field"><span>列数</span><input id="recCols" type="number" min="4" max="160" placeholder="自动检测" /></div>
+              <div class="field"><span>行数</span><input id="recRows" type="number" min="4" max="160" placeholder="自动检测" /></div>
+              <div class="field"><span>裁剪边距%</span><input id="recCrop" type="number" min="0" max="30" value="0" /></div>
+              <label><input type="checkbox" id="recWhite" />白色格当白豆（默认当空格）</label>
+              <p class="note">用格线投影周期估计行列、采样格子中心色。截图/扫描图能识别个大概，透视变形大的照片请手动填行列和边距校正；认不准的格子会标「?」等你确认，不会乱填色。</p>
+            </div>
+            <div class="src-preview" id="srcPreview">
+              <figure><img id="srcImg" alt="导入的原图" /><figcaption>原图</figcaption></figure>
+              <figure><canvas id="srcPattern" width="160" height="160"></canvas><figcaption>拼豆图纸</figcaption></figure>
+            </div>
+            <p class="note" id="impInfo">颜色按 CIE Lab / CIEDE2000 色差匹配到色卡，相近色会合并。</p>
+            </div></div></div>
+          </section>
+
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">色卡与自定义颜色</span><span class="fd">品牌色卡 · 添加自定义色</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div class="field"><span>色卡</span>
+              <select id="brandSel">
+                <option value="CUSTOM" selected>工作室自定义色卡（A01…）</option>
+                <option value="Perler" disabled>Perler（接口预留，待导入核实色卡）</option>
+                <option value="Hama" disabled>Hama（接口预留，待导入核实色卡）</option>
+                <option value="Artkal" disabled>Artkal（接口预留，待导入核实色卡）</option>
+                <option value="MARD" disabled>MARD（接口预留，待导入核实色卡）</option>
+              </select>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <input type="color" id="customColor" value="#e56b5e" aria-label="自定义颜色" style="width:44px;height:38px;border:1px solid var(--line);border-radius:10px;background:none;padding:2px" />
+              <input type="text" id="customName" placeholder="颜色名" style="flex:1;min-width:70px" />
+              <button id="addColor">加入色卡</button>
+            </div>
+            <p class="note">品牌编号不虚构：暂用自有编号，数据结构已预留 brand 字段，之后可导入核实过的品牌色卡。</p>
+            </div></div></div>
+          </section>
+
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">更多编辑</span><span class="fd">镜像 · 选区 · 画布尺寸</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div class="row">
+              <button id="mirrorH">水平镜像</button><button id="mirrorV">垂直镜像</button>
+              <button id="copySel">复制选区</button><button id="pasteSel">粘贴</button>
+              <button id="replaceSel">选区换当前色</button><button id="clearBoard">清空画布</button>
+            </div>
+            <div class="field"><span>画布尺寸</span>
+              <input id="gridW" type="number" min="8" max="160" value="24" aria-label="画布宽" />
+              <span style="width:auto">×</span>
+              <input id="gridH" type="number" min="8" max="160" value="24" aria-label="画布高" />
+              <button id="resizeGrid">应用</button>
+            </div>
+            <p class="note">滚轮 / 双指缩放，「移动」工具或双指拖动画布。图纸模式显示网格、行列号和颜色编号。</p>
+            </div></div></div>
+          </section>
+
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">材料清单与导出</span><span class="fd">用豆统计 · PNG / CSV / JSON / 打印</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div id="matSummary" style="font-size:13px;margin-bottom:6px">还没有豆子</div>
+            <div class="mat-list" id="matList"></div>
+            <div class="row" style="margin-top:9px">
+              <button id="expPng">导出 PNG 图纸</button>
+              <button id="expList">材料清单 CSV</button>
+              <button id="expJson">作品 JSON</button>
+              <button id="expPrint">打印图纸页</button>
+            </div>
+            </div></div></div>
+          </section>
+
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">我的作品</span><span class="fd">保存 · 打开已存作品</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div class="row" style="margin-bottom:8px">
+              <input type="text" id="workName" placeholder="作品名" style="flex:1;min-width:90px" />
+              <button id="saveWork" class="primary">保存</button>
+            </div>
+            <div class="works-row" id="worksRow"></div>
+            <p class="note">保存在本机浏览器（IndexedDB），刷新后可恢复；当前画布也会自动暂存。</p>
+            </div></div></div>
+          </section>
+          <section class="fold">
+            <button class="fold-head" aria-expanded="false"><span class="ft">入门图案 · 选图纸</span><span class="fd">模板底图 · 20×20 熔融测试图</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+            <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+            <div class="tpl-row" id="tplRow"></div>
+            <div class="row" style="margin-top:8px">
+              <button id="fillGuide">一键填满底图</button>
+              <button id="loadTest">20×20 熔融测试图</button>
+            </div>
+            <p class="note">选图案后照半透明底图逐颗放豆，也可以一键填满再改。测试图已填满，直接进「熨烫」看四种熔融状态。</p>
+            </div></div></div>
+          </section>
+
+        </aside>
+      </div>
+
+      <section class="fold">
+        <button class="fold-head" aria-expanded="false"><span class="ft">收藏架</span><span class="fd">旧拼豆成品</span><span class="fold-arrow" aria-hidden="true">›</span></button>
+        <div class="fold-body"><div class="fold-inner"><div class="fold-content">
+          <div class="collection"><div class="collection-row" id="collectionRow"></div></div>
+        </div></div></div>
+      </section>
     </div>
   </section>
-</div>
 <div class="bead-modal" id="beadModal" role="dialog" aria-modal="true" aria-label="收藏成品">
   <div class="card">
     <img id="modalImg" alt="拼豆成品" />
@@ -1846,695 +2161,1448 @@ stage.addEventListener("keydown",function(e){
   else if(e.key==="r"||e.key==="R") document.getElementById("resetBtn").click();
 });
 
-/* ================= 拼豆 ================= */
-var BEAD_GRID=24;
-var BEAD_COLORS=[
-  ["#fffaf0","奶白"],["#f6e3bd","奶油"],["#f2c9a4","肤色"],["#e8a878","蜜桃肤"],["#f7e7a1","鹅黄"],["#f6c453","柠檬黄"],
-  ["#f5b04c","蜜橙"],["#e8890c","蛋黄橙"],["#e56b5e","珊瑚"],["#d92b38","草莓红"],["#a81426","酒红"],["#f49ab4","樱粉"],
-  ["#ffd3de","浅粉"],["#c9b8e8","薰衣草"],["#8a6bb5","葡萄紫"],["#a8c8e8","天空蓝"],["#4a7fb5","湖蓝"],["#5b8e7d","青绿"],
-  ["#a8d8b8","薄荷"],["#7fb069","嫩绿"],["#4c8438","叶绿"],["#9db3a8","鸭蛋青"],["#d9a878","焦糖"],["#8a5a38","可可棕"],
-  ["#5d4126","深棕"],["#d8d8d4","浅灰"],["#9aa0a3","中灰"],["#2c2a26","墨黑"]
+/* ================= BEAD STUDIO 拼豆创作工作室 ================= */
+/* 色卡：自有编号，不虚构品牌编号；brand 字段为 Perler/Hama/Artkal/MARD 预留接口 */
+var PALETTE_RAW=[
+["#fffaf0","奶白"],["#f6e3bd","奶油"],["#f2c9a4","肤色"],["#e8a878","蜜桃肤"],["#c68642","小麦肤"],["#8d5524","深肤"],
+["#f7e7a1","鹅黄"],["#f6c453","柠檬黄"],["#f0a202","金黄"],["#f5b04c","蜜橙"],["#e8890c","蛋黄橙"],["#e56b5e","珊瑚"],
+["#d92b38","草莓红"],["#a81426","酒红"],["#6d0f1d","深酒红"],["#f49ab4","樱粉"],["#ffd3de","浅粉"],["#e75480","玫粉"],
+["#c2185b","品红"],["#c9b8e8","薰衣草"],["#8a6bb5","葡萄紫"],["#5e35b1","深紫"],["#a8c8e8","天空蓝"],["#4a7fb5","湖蓝"],
+["#1d4e89","深海蓝"],["#7fd1d8","水蓝"],["#2a9d8f","孔雀绿"],["#5b8e7d","青绿"],["#a8d8b8","薄荷"],["#7fb069","嫩绿"],
+["#4c8438","叶绿"],["#2d5016","深林绿"],["#c5d86d","黄绿"],["#9db3a8","鸭蛋青"],["#d9a878","焦糖"],["#8a5a38","可可棕"],
+["#5d4126","深棕"],["#3e2723","黑棕"],["#d8d8d4","浅灰"],["#9aa0a3","中灰"],["#5a5e61","深灰"],["#2c2a26","墨黑"],
+["#ffffff","纯白"],["#f9f3e3","米白"],["#fde2c8","杏粉"],["#f7b2a3","蜜桃"],["#ef8354","橘红"],["#bc4749","砖红"],
+["#386641","松绿"],["#6a994e","草绿"],["#a7c957","青柠"],["#f2e8cf","燕麦"],["#bc6c25","赭石"],["#606c38","橄榄"],
+["#283618","墨绿"],["#003049","藏青"],["#669bbc","雾蓝"],["#780000","暗红"],["#c1121f","正红"],["#fdf0d5","乳黄"],
+["#ffb4a2","粉橘"],["#ffcdb2","浅杏"],["#b5838d","豆沙"],["#6d6875","灰紫"],["#e5989b","藕粉"],["#84a98c","灰绿"]
 ];
-var CHAR_COLOR={R:"#d92b38",r:"#a81426",P:"#f49ab4",p:"#ffd3de",W:"#fffaf0",K:"#2c2a26",G:"#4c8438",g:"#7fb069",
-  Y:"#f6c453",y:"#f7e7a1",O:"#e8890c",o:"#f5b04c",B:"#8a5a38",b:"#d9a878",S:"#f2c9a4",C:"#f6e3bd",
-  U:"#4a7fb5",u:"#a8c8e8",T:"#5b8e7d",V:"#8a6bb5",v:"#c9b8e8",A:"#9aa0a3",a:"#d8d8d4",E:"#9db3a8",e:"#6d8078"};
-var BEAD_TEMPLATES=[
- {id:"strawberry",name:"草莓",rows:[
-  "....GG....GG....","...GGGGGGGGGG...","..GGgGGGGGGgGG..","...GGGGGGGGGG...",
-  "..RRRRRRRRRRRR..",".RRRRRRRRRRRRRR.","RRyRRRRRRRRyRRRR","RRRRRRyRRRRRRRRR",
-  ".RRyRRRRRRyRRR..",".RRRRRRyRRRRRR..","..RRyRRRRRRyRR..","..RRRRRRyRRRR...",
-  "...RRyRRRRyRR...","...RRRRRRRRRR...","....RRRRRRRR....",".....RRRRRR.....",
-  "......RRRR......",".......RR......."]},
- {id:"saltedegg",name:"咸鸭蛋",rows:[
-  "......EEEE......","....EEEEEEEE....","...EEWWEEEEEE...","..EEWEEEEEEEEE..",
-  "..EEEEEEEEEEEE..",".EEEEEEEEEEEEEE.",".EEEEEEEEEEEEEE.","EEEEEEEEEEEEEEEE",
-  "EEEeEeEeEeEeEEEE",".WWWWWWWWWWWWWW.",".WWWWOOOOOOWWWW.","..WWWOOOOOOOWWW.",
-  "..WWOOooOOOOWW..","..WWOOOOOOOOWW..","...WWOOOOOOWW...","....WWWWWWWW....",
-  ".....WWWWWW....."]},
- {id:"friedegg",name:"荷包蛋",rows:[
-  ".....WWWW.......","...CWWWWWWWC....","..WWWWWWWWWWWC..",".WWWWWWWWWWWWWW.",
-  "CWWWWOOOOOWWWWWC","WWWWOOOOOOOWWWWW","WWWWOOooOOOOOWWC",".WWWOOOOOOOOWWW.",
-  ".WWWWOOOOOOWWWC.","C.WWWWWWWWWWWWW..","...WWWWWWWWWWWC.","....WWWWWWWWWC..",
-  ".....CWWWWWW...."]},
- {id:"bear",name:"小熊",rows:[
-  "BB..........BB","BBB........BBB","BBbB......BbBB",".BBBBBBBBBBBB.",
-  "BBBBBBBBBBBBBB","BBBBKBBBBBKBBB","BBBBBBbbBBBBBB","BBBBBbKKbBBBBB",
-  ".BBBBbbbbBBBB.","..BBBBBBBBBB..",".BBBBBBBBBBBB.","BBBCCCCCCCCBBB",
-  "BBCCCCCCCCCCBB","BBCCCCCCCCCCBB",".BBCCCCCCCCBB.","..BBBBBBBBBB..",
-  "..BBB....BBB..",".BBBB....BBBB."]},
- {id:"snowman",name:"雪人",rows:[
-  ".....KKKK.....","....KKKKKK....","....KKKKKK....","...KKKKKKKK...",
-  "...RRRRRRRR...","....WWWWWW....","...WWWWWWWW...","...WKWWWWKW...",
-  "...WWWOOOW....","...WWWWWWWW...","....WWWWWW....","..RRRRRRRRRR..",
-  ".RWWWWWWWWWW R.".replace(/ /g,"R"),"BWWWWKWWWWWWWB","BWWWWWWWWWWWWB",
-  ".WWWWWKWWWWWW.",".WWWWWWWWWWWW.","..WWWWWWWWWW..","...WWWWWWWW..."]},
- {id:"heart",name:"爱心",rows:[
-  ".RRRR....PPPP.","RRRRRR..PPPPPP","RpRRRRRRPPPPPP","RRpRRRRRPPPPPP",
-  "RRRRRRRRPPPPPP",".RRRRRRRPPPPP.",".RRRRRRRPPPPP.","..RRRRRRPPPP..",
-  "..RRRRRRPPPP..","...RRRRRPPP...","...RRRRRPPP...","....RRRRPP....",
-  ".....RRRPP.....","......RPP......",".......RP......"]},
- {id:"blank",name:"空白自由拼",rows:[]}
-];
-BEAD_TEMPLATES.forEach(function(t){
-  t.cells={}; t.total=0;
-  var h=t.rows.length, w=0;
-  t.rows.forEach(function(r){ w=Math.max(w,r.length); });
-  var ox=Math.floor((BEAD_GRID-w)/2), oy=Math.floor((BEAD_GRID-h)/2);
-  t.rows.forEach(function(row,y){
-    for(var x=0;x<row.length;x++){
-      var c=CHAR_COLOR[row[x]];
-      if(c){ t.cells[(x+ox)+","+(y+oy)]=c; t.total++; }
-    }
-  });
-});
+function hexRgb(hex){var n=parseInt(hex.slice(1),16);return [(n>>16)&255,(n>>8)&255,n&255];}
+function rgbHex(r,g,b){function h(v){v=clamp(Math.round(v),0,255).toString(16);return v.length<2?"0"+v:v;}return "#"+h(r)+h(g)+h(b);}
+function rgbLab(r,g,b){
+  function f(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);}
+  r=f(r);g=f(g);b=f(b);
+  var x=(r*.4124+g*.3576+b*.1805)/.95047,y=r*.2126+g*.7152+b*.0722,z=(r*.0193+g*.1192+b*.9505)/1.08883;
+  function t(v){return v>.008856?Math.cbrt(v):7.787*v+16/116;}
+  x=t(x);y=t(y);z=t(z);
+  return [116*y-16,500*(x-y),200*(y-z)];
+}
+function deltaE00(l1,l2){ /* CIEDE2000 */
+  var L1=l1[0],a1=l1[1],b1=l1[2],L2=l2[0],a2=l2[1],b2=l2[2];
+  var C1=Math.hypot(a1,b1),C2=Math.hypot(a2,b2),Cb=(C1+C2)/2;
+  var G=.5*(1-Math.sqrt(Math.pow(Cb,7)/(Math.pow(Cb,7)+Math.pow(25,7))));
+  var ap1=a1*(1+G),ap2=a2*(1+G);
+  var Cp1=Math.hypot(ap1,b1),Cp2=Math.hypot(ap2,b2);
+  function hp(ap,b){if(!ap&&!b)return 0;var h=Math.atan2(b,ap)*180/Math.PI;return h<0?h+360:h;}
+  var hp1=hp(ap1,b1),hp2=hp(ap2,b2);
+  var dL=L2-L1,dC=Cp2-Cp1;
+  var dhp=(Cp1*Cp2===0)?0:(Math.abs(hp2-hp1)<=180?hp2-hp1:(hp2-hp1>180?hp2-hp1-360:hp2-hp1+360));
+  var dH=2*Math.sqrt(Cp1*Cp2)*Math.sin(dhp*Math.PI/360);
+  var Lb=(L1+L2)/2,Cpb=(Cp1+Cp2)/2;
+  var hpb=(Cp1*Cp2===0)?hp1+hp2:(Math.abs(hp1-hp2)<=180?(hp1+hp2)/2:((hp1+hp2+360)/2)%360);
+  var T=1-.17*Math.cos((hpb-30)*Math.PI/180)+.24*Math.cos(2*hpb*Math.PI/180)+.32*Math.cos((3*hpb+6)*Math.PI/180)-.20*Math.cos((4*hpb-63)*Math.PI/180);
+  var dTheta=30*Math.exp(-Math.pow((hpb-275)/25,2));
+  var Rc=2*Math.sqrt(Math.pow(Cpb,7)/(Math.pow(Cpb,7)+Math.pow(25,7)));
+  var Sl=1+.015*Math.pow(Lb-50,2)/Math.sqrt(20+Math.pow(Lb-50,2));
+  var Sc=1+.045*Cpb,Sh=1+.015*Cpb*T;
+  var Rt=-Math.sin(2*dTheta*Math.PI/180)*Rc;
+  return Math.sqrt(Math.pow(dL/Sl,2)+Math.pow(dC/Sc,2)+Math.pow(dH/Sh,2)+Rt*(dC/Sc)*(dH/Sh));
+}
+var PALETTE=[];
+function addPaletteColor(hex,name,brand,code){
+  var rgb=hexRgb(hex);
+  var c={brand:brand||"CUSTOM",series:"studio",code:code||("A"+(PALETTE.length+1<10?"0":"")+(PALETTE.length+1)),
+    name:name,hex:hex.toLowerCase(),rgb:rgb,lab:rgbLab(rgb[0],rgb[1],rgb[2])};
+  PALETTE.push(c); return PALETTE.length-1;
+}
+PALETTE_RAW.forEach(function(c){addPaletteColor(c[0],c[1]);});
+function nearestPalette(lab,subset){
+  var best=-1,bd=1e9,list=subset||PALETTE.map(function(_,i){return i;});
+  for(var i=0;i<list.length;i++){var d=deltaE00(lab,PALETTE[list[i]].lab);if(d<bd){bd=d;best=list[i];}}
+  return {idx:best,dist:bd};
+}
+function shade(hex,f){
+  var c=hexRgb(hex);
+  return "rgb("+clamp(Math.round(c[0]*f),0,255)+","+clamp(Math.round(c[1]*f),0,255)+","+clamp(Math.round(c[2]*f),0,255)+")";
+}
+function mixHex(h1,h2,t){var a=hexRgb(h1),b=hexRgb(h2);return rgbHex(lerp(a[0],b[0],t),lerp(a[1],b[1],t),lerp(a[2],b[2],t));}
 
-var bead={
-  template:BEAD_TEMPLATES[0], cells:{}, tool:"place", color:"#d92b38",
-  phase:"placing", /* placing | ironing | peeling | done */
-  history:[], iron:{x:.5,y:.42,down:false,angle:-.5,seen:false},
-  peelT:0, savedPiece:null
+/* 入门图案（旧拼豆 6 模板迁入） */
+var CHAR_HEX={R:"#d92b38",r:"#a81426",P:"#f49ab4",p:"#ffd3de",W:"#fffaf0",K:"#2c2a26",G:"#4c8438",g:"#7fb069",
+  Y:"#f6c453",y:"#f7e7a1",O:"#e8890c",o:"#f5b04c",B:"#8a5a38",b:"#d9a878",S:"#f2c9a4",C:"#f6e3bd",
+  U:"#4a7fb5",u:"#a8c8e8",T:"#5b8e7d",V:"#8a6bb5",v:"#c9b8e8",A:"#9aa0a3",a:"#d8d8d4",E:"#9db3a8",e:"#5b8e7d"};
+var TEMPLATES=[
+ {id:"strawberry",name:"草莓",rows:["....GG....GG....","...GGGGGGGGGG...","..GGgGGGGGGgGG..","...GGGGGGGGGG...","..RRRRRRRRRRRR..",".RRRRRRRRRRRRRR.","RRyRRRRRRRRyRRRR","RRRRRRyRRRRRRRRR",".RRyRRRRRRyRRR..",".RRRRRRyRRRRRR..","..RRyRRRRRRyRR..","..RRRRRRyRRRR...","...RRyRRRRyRR...","...RRRRRRRRRR...","....RRRRRRRR....",".....RRRRRR.....","......RRRR......",".......RR......."]},
+ {id:"saltedegg",name:"咸鸭蛋",rows:["......EEEE......","....EEEEEEEE....","...EEWWEEEEEE...","..EEWEEEEEEEEE..","..EEEEEEEEEEEE..",".EEEEEEEEEEEEEE.",".EEEEEEEEEEEEEE.","EEEEEEEEEEEEEEEE","EEEeEeEeEeEeEEEE",".WWWWWWWWWWWWWW.",".WWWWOOOOOOWWWW.","..WWWOOOOOOOWWW.","..WWOOooOOOOWW..","..WWOOOOOOOOWW..","...WWOOOOOOWW...","....WWWWWWWW....",".....WWWWWW....."]},
+ {id:"friedegg",name:"荷包蛋",rows:[".....WWWW.......","...CWWWWWWWC....","..WWWWWWWWWWWC..",".WWWWWWWWWWWWWW.","CWWWWOOOOOWWWWWC","WWWWOOOOOOOWWWWW","WWWWOOooOOOOOWWC",".WWWOOOOOOOOWWW.",".WWWWOOOOOOWWWC.","C.WWWWWWWWWWWWW..","...WWWWWWWWWWWC..","....WWWWWWWWWC..",".....CWWWWWW...."]},
+ {id:"bear",name:"小熊",rows:["BB..........BB","BBB........BBB","BBbB......BbBB",".BBBBBBBBBBBB.","BBBBBBBBBBBBBB","BBBBKBBBBBKBBB","BBBBBBbbBBBBBB","BBBBBbKKbBBBBB",".BBBBbbbbBBBB.","..BBBBBBBBBB..",".BBBBBBBBBBBB.","BBBCCCCCCCCBBB","BBCCCCCCCCCCBB","BBCCCCCCCCCCBB",".BBCCCCCCCCBB.","..BBBBBBBBBB..","..BBB....BBB..",".BBBB....BBBB."]},
+ {id:"snowman",name:"雪人",rows:[".....KKKK.....","....KKKKKK....","....KKKKKK....","...KKKKKKKK...","...RRRRRRRR...","....WWWWWW....","...WWWWWWWW...","...WKWWWWKW...","...WWWOOOW....","...WWWWWWWW...","....WWWWWW....","..RRRRRRRRRR..",".RWWWWWWWWWWWR.","BWWWWKWWWWWWWB","BWWWWWWWWWWWWB",".WWWWWKWWWWWW.",".WWWWWWWWWWWW.","..WWWWWWWWWW..","...WWWWWWWW..."]},
+ {id:"heart",name:"爱心",rows:[".RRRR....PPPP.","RRRRRR..PPPPPP","RpRRRRRRPPPPPP","RRpRRRRRPPPPPP","RRRRRRRRPPPPPP",".RRRRRRRPPPPP.",".RRRRRRRPPPPP.","..RRRRRRPPPP..","..RRRRRRPPPP..","...RRRRRPPP...","...RRRRRPPP...","....RRRRPP....",".....RRRPP....","......RPP.....",".......RP....."]},
+ {id:"blank",name:"空白",rows:[]}
+];
+var TEST20=[
+"....KKKKKKKKKKKK....","..KKRRRRRRRRRRRRKK..",".KRRYYRRUUUUUURRYYK.","KRYYRRUUWWWWUUURRYYK",
+"KRRRRUWWKWWKWUURRRRK","KRRRUWWWWWWWWUURRRRK",".KRRUUWPPPPWUUURRK..","..KRRUUPPPPUURRK....",
+"...KRRUUUUUURRK.....","....KGGGGGGGGK......","...KGGgGGGGgGGK.....","..KGGGGTTTTGGGGK....",
+".KGGGTTWWWWTTGGGK...",".KGGTTWWKKWWTTGGK...","..KGGTTWWWWTTGGK....","...KGGTTTTTTGGK.....",
+"....KGGGGGGGGK......",".....KKKKKKKK.......","....PPPPPPPPPP......","...PPpPPPPPPpPP....."];
+function rowsToGuide(rows,W,H){
+  var guide=new Map(),h=rows.length,w=0;
+  rows.forEach(function(r){w=Math.max(w,r.length);});
+  var ox=Math.floor((W-w)/2),oy=Math.floor((H-h)/2);
+  rows.forEach(function(row,y){for(var x=0;x<row.length;x++){
+    var hex=CHAR_HEX[row[x]];if(!hex)continue;
+    var rgb=hexRgb(hex);guide.set((y+oy)*W+(x+ox),nearestPalette(rgbLab(rgb[0],rgb[1],rgb[2])).idx);
+  }});
+  return guide;
+}
+
+/* ---------- state ---------- */
+var S={
+  W:24,H:24,cells:new Int16Array(24*24).fill(-1),melt:new Float32Array(24*24),
+  unknown:new Set(),guide:null,guideName:"",tool:"brush",color:12,view:"physical",stage:"edit",
+  target:1,cam:{scale:1,ox:0,oy:0},sel:null,clip:null,compare:false,comparePos:.5,
+  tilt:"top",yaw:0,peel:-1,cooling:false,name:"我的拼豆",srcThumb:null,dirty:true,
+  iron:{x:.5,y:.4,down:false,angle:-.5,auto:false,paused:false,t:0},
+  undo:[],redo:[],born:new Float32Array(24*24)
 };
 var boardCanvas=document.getElementById("boardCanvas");
 var bctx=boardCanvas.getContext("2d");
-var beadStatus=document.getElementById("beadStatus");
-var beadSub=document.getElementById("beadSub");
-var beadFill=document.getElementById("beadProgressFill");
-var ironBtn=document.getElementById("ironBtn");
-var peelBtn=document.getElementById("peelBtn");
-var againBtn=document.getElementById("againBtn");
-var undoBtn=document.getElementById("undoBtn");
+function $(id){return document.getElementById(id);}
+function idx(x,y){return y*S.W+x;}
+function inGrid(x,y){return x>=0&&y>=0&&x<S.W&&y<S.H;}
+function beadTotal(){var n=0;for(var i=0;i<S.cells.length;i++)if(S.cells[i]>=0)n++;return n;}
+function avgMelt(){var s=0,n=0;for(var i=0;i<S.cells.length;i++)if(S.cells[i]>=0){s+=S.melt[i];n++;}return n?s/n:0;}
+function setStatus(main,sub){$("studioStatus").textContent=main;$("studioSub").textContent=sub||"";}
+function markDirty(){S.dirty=true;updateStudioUI();scheduleAutosave();}
 
-function beadKey(x,y){ return x+","+y; }
-function beadCount(){ return Object.keys(bead.cells).length; }
-function coveredCount(){
-  var n=0;
-  for(var k in bead.template.cells) if(bead.cells[k]) n++;
-  return n;
+function serialize(){
+  return {W:S.W,H:S.H,cells:Array.from(S.cells),
+    melt:Array.from(S.melt).map(function(v){return Math.round(v*100)/100;}),
+    unknown:Array.from(S.unknown),name:S.name,target:S.target,
+    extra:PALETTE.slice(PALETTE_RAW.length).map(function(c){return {hex:c.hex,name:c.name,code:c.code,brand:c.brand};}),
+    srcThumb:S.srcThumb};
 }
-function meltRatio(){
-  var ks=Object.keys(bead.cells); if(!ks.length) return 0;
-  var n=0; ks.forEach(function(k){ if(bead.cells[k].heat>=.72) n++; });
-  return n/ks.length;
+function deserialize(d){
+  (d.extra||[]).forEach(function(c){
+    if(!PALETTE.some(function(p){return p.hex===c.hex&&p.code===c.code;}))
+      addPaletteColor(c.hex,c.name,c.brand,c.code);
+  });
+  S.W=d.W;S.H=d.H;S.cells=Int16Array.from(d.cells);S.melt=Float32Array.from(d.melt||[]);
+  if(S.melt.length!==S.W*S.H)S.melt=new Float32Array(S.W*S.H);
+  S.born=new Float32Array(S.W*S.H);
+  S.unknown=new Set(d.unknown||[]);S.name=d.name||S.name;S.target=d.target==null?1:d.target;
+  S.srcThumb=d.srcThumb||null;S.guide=null;S.sel=null;
+  $("gridW").value=S.W;$("gridH").value=S.H;$("workName").value=S.name;
+  buildPalette();fitCam();markDirty();
 }
-function shade(hex,f){
-  var n=parseInt(hex.slice(1),16);
-  var r=clamp(Math.round(((n>>16)&255)*f),0,255),
-      g=clamp(Math.round(((n>>8)&255)*f),0,255),
-      b=clamp(Math.round((n&255)*f),0,255);
-  return "rgb("+r+","+g+","+b+")";
+function pushUndo(){
+  S.undo.push(JSON.stringify(serialize()));if(S.undo.length>60)S.undo.shift();S.redo.length=0;
 }
-function snapshot(){
-  bead.history.push(JSON.stringify(bead.cells));
-  if(bead.history.length>60) bead.history.shift();
-  undoBtn.disabled=false;
-}
-function updateBeadUI(){
-  var total=bead.template.total, placed=beadCount(), covered=coveredCount();
-  if(bead.phase==="placing"){
-    if(total){
-      beadStatus.textContent=bead.template.name+" · 已放 "+covered+" / "+total+" 颗";
-      beadSub.textContent=covered>=total?"拼满啦，可以熨烫了":(placed>covered?"（板上共 "+placed+" 颗）":"照着半透明底图放豆");
-      beadFill.style.width=(covered/total*100)+"%";
-    }else{
-      beadStatus.textContent="自由拼 · 已放 "+placed+" 颗";
-      beadSub.textContent="想拼什么都可以";
-      beadFill.style.width=Math.min(100,placed/1.2)+"%";
-    }
-    ironBtn.hidden=false; ironBtn.disabled=placed<4;
-    ironBtn.textContent=placed<4?"熨烫（先放几颗豆）":"熨烫";
-    peelBtn.hidden=true; againBtn.hidden=placed===0;
-  }else if(bead.phase==="ironing"){
-    var pct=Math.round(meltRatio()*100);
-    beadStatus.textContent="拖动熨斗慢慢熨 · 已融合 "+pct+"%";
-    beadSub.textContent=pct>=85?"融合好了，可以揭下":"熨到 85% 才能揭";
-    beadFill.style.width=pct+"%";
-    ironBtn.hidden=true; peelBtn.hidden=false;
-    peelBtn.disabled=pct<85;
-    peelBtn.classList.toggle("ready",pct>=85);
-    againBtn.hidden=true;
-  }else if(bead.phase==="done"){
-    beadStatus.textContent="成品已进收藏架";
-    beadSub.textContent="点收藏可以看大图";
-    beadFill.style.width="100%";
-    ironBtn.hidden=true; peelBtn.hidden=true; againBtn.hidden=false;
-  }
-  undoBtn.disabled=!bead.history.length||bead.phase!=="placing";
-  document.getElementById("clearBtn").disabled=bead.phase!=="placing"||placed===0;
+function newGrid(W,H,keep){
+  var old=keep?serialize():null;
+  S.W=W;S.H=H;S.cells=new Int16Array(W*H).fill(-1);S.melt=new Float32Array(W*H);
+  S.born=new Float32Array(W*H);S.unknown=new Set();S.sel=null;
+  if(old){for(var y=0;y<Math.min(H,old.H);y++)for(var x=0;x<Math.min(W,old.W);x++){
+    S.cells[idx(x,y)]=old.cells[y*old.W+x];S.melt[idx(x,y)]=old.melt[y*old.W+x]||0;}}
+  $("gridW").value=W;$("gridH").value=H;fitCam();
 }
 
-/* ----- board rendering ----- */
-function boardMetrics(){
+/* ---------- geometry / rendering ---------- */
+function boardGeom(){
   var rect=boardCanvas.getBoundingClientRect();
-  var size=Math.max(200,rect.width);
-  var pad=size*.055, cell=(size-pad*2)/BEAD_GRID;
-  return {size:size,pad:pad,cell:cell};
+  var cw=Math.max(200,rect.width),ch=Math.max(200,rect.height);
+  var base=Math.min(cw/(S.W+1.6),ch/(S.H+1.6));
+  var cell=base*S.cam.scale;
+  var ox=(cw-cell*S.W)/2+S.cam.ox,oy=(ch-cell*S.H)/2+S.cam.oy;
+  return {cw:cw,ch:ch,cell:cell,ox:ox,oy:oy};
 }
-function cellCenter(m,x,y){ return [m.pad+cellCenterOff(m,x), m.pad+cellCenterOff(m,y)]; }
-function cellCenterOff(m,i){ return (i+.5)*m.cell; }
-function drawBeadShape(ctx,cx,cy,r,color,heat,alpha){
-  ctx.save();
-  ctx.globalAlpha=alpha==null?1:alpha;
-  /* soft shadow = thickness */
+function fitCam(){S.cam.scale=1;S.cam.ox=0;S.cam.oy=0;S.dirty=true;}
+function superellipse(ctx,cx,cy,a,n){
+  /* n=2 圆 → n≈7 方：熔融时豆子横向扩张、轮廓由圆变方，邻接处自然连成连续面 */
+  var pts=a<7?10:26;
   ctx.beginPath();
-  ctx.ellipse(cx,cy+r*.16,r*.96,r*.9,0,0,6.29);
-  ctx.fillStyle="rgba(60,50,35,.28)"; ctx.fill();
-  var rr=r*(1+heat*.14);
-  var g=ctx.createRadialGradient(cx-rr*.38,cy-rr*.42,rr*.12,cx,cy,rr*1.05);
-  g.addColorStop(0,shade(color,1.22));
-  g.addColorStop(.55,color);
-  g.addColorStop(1,shade(color,.78));
-  ctx.beginPath(); ctx.arc(cx,cy,rr,0,6.29); ctx.fillStyle=g; ctx.fill();
-  /* rim light bottom */
-  ctx.beginPath(); ctx.arc(cx,cy,rr*.97,Math.PI*.15,Math.PI*.85);
-  ctx.strokeStyle="rgba(255,255,255,"+(.18+heat*.2)+")"; ctx.lineWidth=Math.max(1,rr*.09); ctx.stroke();
-  /* center hole, closes as it melts */
-  var holeR=rr*.34*(1-heat*.92);
-  if(holeR>rr*.045){
-    var hg=ctx.createRadialGradient(cx-holeR*.3,cy-holeR*.3,holeR*.1,cx,cy,holeR);
-    hg.addColorStop(0,shade(color,.62));
-    hg.addColorStop(.8,shade(color,.45));
-    hg.addColorStop(1,shade(color,.7));
-    ctx.beginPath(); ctx.arc(cx,cy,holeR,0,6.29); ctx.fillStyle=hg; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx,cy,holeR,Math.PI*1.05,Math.PI*1.95);
-    ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=Math.max(.7,rr*.05); ctx.stroke();
+  for(var i=0;i<=pts;i++){
+    var t=i/pts*Math.PI*2,c=Math.cos(t),s=Math.sin(t),e=2/n;
+    var x=cx+a*Math.sign(c)*Math.pow(Math.abs(c),e);
+    var y=cy+a*Math.sign(s)*Math.pow(Math.abs(s),e);
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
   }
-  /* specular highlight, glossier when melted */
+  ctx.closePath();
+}
+function drawArt(ctx,g,meltOverride,now){
+  var cell=g.cell;
+  var i,x,y,cx,cy,m,hex;
+  /* 侧壁厚度：底边轮廓向下挤出（熔融后是薄片，不是贴图） */
+  var thick=cell*.16;
+  for(y=0;y<S.H;y++)for(x=0;x<S.W;x++){
+    i=idx(x,y);if(S.cells[i]<0)continue;
+    m=meltOverride==null?S.melt[i]:meltOverride;
+    if(m<.25)continue;
+    var below=inGrid(x,y+1)?S.cells[idx(x,y+1)]:-1;
+    if(below>=0&&S.tilt!=="side")continue;
+    cx=g.ox+(x+.5)*cell;cy=g.oy+(y+.5)*cell;
+    var a=cell*(.44+.085*m);
+    superellipse(ctx,cx,cy+thick*(0.4+0.6*m),a,2+5*m);
+    ctx.fillStyle=shade(PALETTE[S.cells[i]].hex,.55);ctx.fill();
+  }
+  /* 邻接桥接：相邻豆子之间的熔融颈部，宽度随 melt 生长 */
+  ctx.lineCap="round";
+  for(y=0;y<S.H;y++)for(x=0;x<S.W;x++){
+    i=idx(x,y);if(S.cells[i]<0)continue;
+    m=meltOverride==null?S.melt[i]:meltOverride;if(m<.12)continue;
+    cx=g.ox+(x+.5)*cell;cy=g.oy+(y+.5)*cell;
+    var dirs=[[1,0],[0,1]];
+    for(var d=0;d<2;d++){
+      var nx=x+dirs[d][0],ny=y+dirs[d][1];if(!inGrid(nx,ny))continue;
+      var ni=idx(nx,ny);if(S.cells[ni]<0)continue;
+      var nm=meltOverride==null?S.melt[ni]:meltOverride;
+      var mm=Math.min(m,nm);if(mm<.12)continue;
+      var nxp=g.ox+(nx+.5)*cell,nyp=g.oy+(ny+.5)*cell;
+      ctx.beginPath();ctx.moveTo(cx,cy);
+      ctx.lineTo((cx+nxp)/2,(cy+nyp)/2);
+      ctx.strokeStyle=PALETTE[S.cells[i]].hex;
+      ctx.lineWidth=cell*(.34+.62*mm);ctx.stroke();
+      ctx.beginPath();ctx.moveTo((cx+nxp)/2,(cy+nyp)/2);ctx.lineTo(nxp,nyp);
+      ctx.strokeStyle=PALETTE[S.cells[ni]].hex;ctx.stroke();
+    }
+  }
+  /* 豆体：高度/阴影随 melt 降低，半径扩张，中心孔缩小至闭合 */
+  for(y=0;y<S.H;y++)for(x=0;x<S.W;x++){
+    i=idx(x,y);if(S.cells[i]<0)continue;
+    m=meltOverride==null?S.melt[i]:meltOverride;
+    hex=PALETTE[S.cells[i]].hex;
+    cx=g.ox+(x+.5)*cell;cy=g.oy+(y+.5)*cell;
+    var born=S.born[i]?clamp((now-S.born[i])/180,0,1):1;
+    var pop=.6+.4*(1-Math.pow(1-born,3));
+    var lift=(1-born)*cell*.5+(1-m)*cell*.05;
+    var a2=cell*(.44+.085*m)*pop;
+    var height=1-m*.82; /* 1 → .18 */
+    if(cell>5){
+      ctx.beginPath();
+      ctx.ellipse(cx+cell*.05*height,cy+a2*.72+cell*.1*height,a2*.92,a2*.34,0,0,6.29);
+      ctx.fillStyle="rgba(60,50,35,"+(.30*height+.06)+")";ctx.fill();
+    }
+    var grad=ctx.createRadialGradient(cx-a2*.38,cy-lift-a2*.42,a2*.12,cx,cy-lift,a2*1.08);
+    grad.addColorStop(0,shade(hex,1+.22*height));
+    grad.addColorStop(.55,hex);
+    grad.addColorStop(1,shade(hex,.96-.18*height));
+    superellipse(ctx,cx,cy-lift,a2,2+5*m);
+    ctx.fillStyle=grad;ctx.fill();
+    if(m>.55&&cell>7){ /* 熔融表面细微不规则边缘光 */
+      superellipse(ctx,cx,cy-lift,a2*.985,2+5*m);
+      ctx.strokeStyle="rgba(255,255,255,"+(.10+.14*(m-.55)) +")";
+      ctx.lineWidth=Math.max(.6,cell*.03);ctx.stroke();
+    }
+    var holeR=a2*.34*Math.pow(1-m,1.15);
+    if(holeR>Math.max(.7,cell*.035)){
+      var hg=ctx.createRadialGradient(cx-holeR*.3,cy-lift-holeR*.3,holeR*.1,cx,cy-lift,holeR);
+      hg.addColorStop(0,shade(hex,.60));hg.addColorStop(.8,shade(hex,.42));hg.addColorStop(1,shade(hex,.68));
+      ctx.beginPath();ctx.arc(cx,cy-lift,holeR,0,6.29);ctx.fillStyle=hg;ctx.fill();
+      ctx.beginPath();ctx.arc(cx,cy-lift,holeR,Math.PI*1.05,Math.PI*1.95);
+      ctx.strokeStyle="rgba(255,255,255,.35)";ctx.lineWidth=Math.max(.6,cell*.035);ctx.stroke();
+    }
+    if(cell>6){
+      ctx.beginPath();
+      ctx.ellipse(cx-a2*.36,cy-lift-a2*.44,a2*(.20+.10*m),a2*(.11+.05*m),-.6,0,6.29);
+      ctx.fillStyle="rgba(255,255,255,"+(.42*height+.16)+")";ctx.fill();
+    }
+  }
+}
+function drawPattern(ctx,g){
+  var cell=g.cell;
+  for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++){
+    var i=idx(x,y),px=g.ox+x*cell,py=g.oy+y*cell;
+    if(S.cells[i]>=0){
+      ctx.fillStyle=PALETTE[S.cells[i]].hex;ctx.fillRect(px,py,cell,cell);
+      if(cell>=19){
+        var c=PALETTE[S.cells[i]];
+        ctx.fillStyle=(c.lab[0]>62)?"rgba(44,42,38,.75)":"rgba(255,255,255,.85)";
+        ctx.font="600 "+Math.min(11,cell*.34)+"px sans-serif";
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        ctx.fillText(c.code,px+cell/2,py+cell/2);
+      }
+    }else if(S.guide&&S.guide.has(i)){
+      ctx.globalAlpha=.28;ctx.fillStyle=PALETTE[S.guide.get(i)].hex;
+      ctx.fillRect(px,py,cell,cell);ctx.globalAlpha=1;
+    }
+    if(S.unknown.has(i)){
+      ctx.strokeStyle="#b03a2e";ctx.lineWidth=1.4;
+      ctx.strokeRect(px+1,py+1,cell-2,cell-2);
+      if(cell>=12){ctx.fillStyle="#b03a2e";ctx.font="700 "+cell*.5+"px sans-serif";
+        ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("?",px+cell/2,py+cell/2);}
+    }
+  }
+  ctx.strokeStyle="rgba(70,65,55,.20)";ctx.lineWidth=1;ctx.beginPath();
+  for(var gx=0;gx<=S.W;gx++){ctx.moveTo(g.ox+gx*cell,g.oy);ctx.lineTo(g.ox+gx*cell,g.oy+S.H*cell);}
+  for(var gy=0;gy<=S.H;gy++){ctx.moveTo(g.ox,g.oy+gy*cell);ctx.lineTo(g.ox+S.W*cell,g.oy+gy*cell);}
+  ctx.stroke();
+  ctx.strokeStyle="rgba(70,65,55,.45)";ctx.beginPath();
+  for(var mx=0;mx<=S.W;mx+=5){ctx.moveTo(g.ox+mx*cell,g.oy);ctx.lineTo(g.ox+mx*cell,g.oy+S.H*cell);}
+  for(var my=0;my<=S.H;my+=5){ctx.moveTo(g.ox,g.oy+my*cell);ctx.lineTo(g.ox+S.W*cell,g.oy+my*cell);}
+  ctx.stroke();
+  if(cell>=9){
+    ctx.fillStyle="rgba(90,85,70,.8)";ctx.font="9px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    var step=cell>=16?1:5;
+    for(var nx=0;nx<S.W;nx+=step)ctx.fillText(String(nx+1),g.ox+(nx+.5)*cell,g.oy-8);
+    for(var ny=0;ny<S.H;ny+=step)ctx.fillText(String(ny+1),g.ox-9,g.oy+(ny+.5)*cell);
+  }
+}
+function drawIronShape(ctx,ix,iy,s,down,angle){
+  ctx.save();ctx.translate(ix,iy);ctx.rotate(angle);
+  ctx.beginPath();ctx.ellipse(s*.04,s*.36,s*.54,s*.16,0,0,6.29);
+  ctx.fillStyle="rgba(50,45,35,.30)";ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(cx-rr*.36,cy-rr*.44,rr*(.2+heat*.12),rr*(.12+heat*.07),-.6,0,6.29);
-  ctx.fillStyle="rgba(255,255,255,"+(.5+heat*.3)+")"; ctx.fill();
+  ctx.moveTo(-s*.52,s*.3);ctx.quadraticCurveTo(-s*.55,-s*.05,-s*.18,-s*.3);
+  ctx.quadraticCurveTo(0,-s*.52,s*.2,-s*.3);ctx.quadraticCurveTo(s*.55,-s*.02,s*.52,s*.3);ctx.closePath();
+  var g=ctx.createLinearGradient(-s*.5,-s*.5,s*.5,s*.35);
+  g.addColorStop(0,"#f4f6f8");g.addColorStop(.5,"#c8ccd2");g.addColorStop(1,"#9aa0a8");
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle="rgba(70,75,85,.55)";ctx.lineWidth=1.4;ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(-s*.42,s*.24);ctx.quadraticCurveTo(-s*.42,-s*.12,-s*.1,-s*.3);
+  ctx.quadraticCurveTo(0,-s*.42,s*.12,-s*.3);ctx.quadraticCurveTo(s*.42,-s*.1,s*.42,s*.24);ctx.closePath();
+  var g2=ctx.createLinearGradient(0,-s*.45,0,s*.3);
+  g2.addColorStop(0,"#fdfbf7");g2.addColorStop(1,"#e3ddd0");
+  ctx.fillStyle=g2;ctx.fill();ctx.strokeStyle="rgba(120,112,95,.4)";ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-s*.3,-s*.18);ctx.quadraticCurveTo(0,-s*.62,s*.3,-s*.18);
+  ctx.lineWidth=s*.13;ctx.lineCap="round";ctx.strokeStyle="#3a3833";ctx.stroke();
+  ctx.beginPath();ctx.arc(0,s*.1,s*.05,0,6.29);
+  ctx.fillStyle=down?"#e8542e":"#f0a03c";ctx.fill();
   ctx.restore();
 }
 function drawBoard(now){
-  var m=boardMetrics(), size=m.size, ctx=bctx;
+  var rect=boardCanvas.getBoundingClientRect();
   var dpr=Math.min(window.devicePixelRatio||1,2);
-  if(boardCanvas.width!==Math.round(size*dpr)){
-    boardCanvas.width=Math.round(size*dpr);
-    boardCanvas.height=Math.round(size*dpr);
-  }
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.clearRect(0,0,size,size);
-  /* pegboard body */
-  var bg=ctx.createLinearGradient(0,0,size,size);
-  bg.addColorStop(0,"#f2f0e8"); bg.addColorStop(.6,"#e7e4d8"); bg.addColorStop(1,"#d9d5c6");
+  var pw=Math.round(rect.width*dpr),ph=Math.round(rect.height*dpr);
+  if(boardCanvas.width!==pw||boardCanvas.height!==ph){boardCanvas.width=pw;boardCanvas.height=ph;}
+  var ctx=bctx;ctx.setTransform(dpr,0,0,dpr,0,0);
+  var g=boardGeom();
+  var bg=ctx.createLinearGradient(0,0,g.cw,g.ch);
+  bg.addColorStop(0,"#f2f0e8");bg.addColorStop(.6,"#e7e4d8");bg.addColorStop(1,"#d9d5c6");
+  ctx.fillStyle=bg;ctx.fillRect(0,0,g.cw,g.ch);
+  /* 钉板 */
+  var pad=g.cell*.55;
   ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(0,0,size,size,size*.035); else ctx.rect(0,0,size,size);
-  ctx.fillStyle=bg; ctx.fill();
-  ctx.strokeStyle="rgba(90,85,70,.35)"; ctx.lineWidth=1.2; ctx.stroke();
-  /* inner field */
-  ctx.beginPath();
-  if(ctx.roundRect) ctx.roundRect(m.pad-m.cell*.42,m.pad-m.cell*.42,size-(m.pad-m.cell*.42)*2,size-(m.pad-m.cell*.42)*2,size*.025);
-  else ctx.rect(m.pad,m.pad,size-m.pad*2,size-m.pad*2);
-  ctx.fillStyle="rgba(255,255,255,.34)"; ctx.fill();
-  ctx.strokeStyle="rgba(90,85,70,.18)"; ctx.stroke();
+  if(ctx.roundRect)ctx.roundRect(g.ox-pad,g.oy-pad,S.W*g.cell+pad*2,S.H*g.cell+pad*2,16);
+  else ctx.rect(g.ox-pad,g.oy-pad,S.W*g.cell+pad*2,S.H*g.cell+pad*2);
+  ctx.fillStyle="rgba(255,255,255,.38)";ctx.fill();
+  ctx.strokeStyle="rgba(90,85,70,.30)";ctx.lineWidth=1.2;ctx.stroke();
 
-  var peeling=bead.phase==="peeling";
-  var peelP=peeling?clamp((now-bead.peelT)/1150,0,1):0;
-  var lift=peelP*peelP*(3-2*peelP);
-
-  /* template ghost */
-  if(bead.phase==="placing"){
-    for(var k in bead.template.cells){
-      if(bead.cells[k]) continue;
-      var xy=k.split(","), c=cellCenter(m,+xy[0],+xy[1]);
-      ctx.beginPath(); ctx.arc(c[0],c[1],m.cell*.44,0,6.29);
-      ctx.fillStyle=bead.template.cells[k]; ctx.globalAlpha=.30; ctx.fill(); ctx.globalAlpha=1;
-      ctx.beginPath(); ctx.arc(c[0],c[1],m.cell*.44,0,6.29);
-      ctx.strokeStyle="rgba(70,65,55,.28)"; ctx.lineWidth=1; ctx.stroke();
-      ctx.beginPath(); ctx.arc(c[0],c[1],m.cell*.13,0,6.29);
-      ctx.fillStyle="rgba(70,65,55,.22)"; ctx.fill();
-    }
-  }
-  /* pegs */
-  for(var y=0;y<BEAD_GRID;y++)for(var x=0;x<BEAD_GRID;x++){
-    if(bead.cells[beadKey(x,y)]&&!peeling) continue;
-    var pc=cellCenter(m,x,y);
-    ctx.beginPath(); ctx.ellipse(pc[0],pc[1]+m.cell*.05,m.cell*.13,m.cell*.11,0,0,6.29);
-    ctx.fillStyle="rgba(100,95,80,.4)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(pc[0],pc[1],m.cell*.105,0,6.29);
-    var pg=ctx.createRadialGradient(pc[0]-m.cell*.04,pc[1]-m.cell*.04,1,pc[0],pc[1],m.cell*.12);
-    pg.addColorStop(0,"#fdfcf7"); pg.addColorStop(1,"#c9c4b2");
-    ctx.fillStyle=pg; ctx.fill();
-  }
-  /* melted bridges between neighbours (drawn under beads) */
-  var offX=-lift*size*.06, offY=-lift*size*.13, sc=1+lift*.05;
-  function beadPos(x,y){
-    var c=cellCenter(m,x,y);
-    return [size/2+(c[0]-size/2)*sc+offX, size/2+(c[1]-size/2)*sc+offY];
-  }
-  if(peeling){
-    ctx.save();
-    ctx.globalAlpha=lift*.3;
-    ctx.beginPath();
-    ctx.ellipse(size/2+offX*.4,size*.86,size*.3,size*.045,0,0,6.29);
-    ctx.fillStyle="#4a463c"; ctx.fill();
-    ctx.restore();
-  }
-  ctx.lineCap="round";
-  for(var k2 in bead.cells){
-    var b=bead.cells[k2]; if(b.heat<.25) continue;
-    var xy2=k2.split(","), bx=+xy2[0], by=+xy2[1];
-    [[1,0],[0,1]].forEach(function(d){
-      var nb=bead.cells[beadKey(bx+d[0],by+d[1])];
-      if(!nb||nb.heat<.25) return;
-      var p1=beadPos(bx,by), p2=beadPos(bx+d[0],by+d[1]);
-      ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]);
-      ctx.strokeStyle=b.color;
-      ctx.globalAlpha=Math.min(b.heat,nb.heat)*.95*(peeling?1-lift*.25:1);
-      ctx.lineWidth=m.cell*.78*Math.min(b.heat,nb.heat)*sc;
-      ctx.stroke(); ctx.globalAlpha=1;
-    });
-  }
-  /* beads */
-  for(var k3 in bead.cells){
-    var bb=bead.cells[k3], xy3=k3.split(",");
-    var pos=beadPos(+xy3[0],+xy3[1]);
-    var age=now-(bb.at||0);
-    var pop=age<190?(.55+.45*(1-Math.pow(1-age/190,3))+Math.sin(age/190*Math.PI)*.08):1;
-    drawBeadShape(ctx,pos[0],pos[1]-(1-pop)*m.cell*.5,m.cell*.465*pop*sc,bb.color,bb.heat,
-      peeling?1-lift*.3:1);
-  }
-  /* ironing paper + iron */
-  if(bead.phase==="ironing"||peeling){
-    var paperA=peeling?.34*(1-lift):.34;
-    if(paperA>.01){
-      ctx.save();
-      ctx.globalAlpha=paperA;
-      var pg2=ctx.createLinearGradient(0,0,size,size);
-      pg2.addColorStop(0,"#ffffff"); pg2.addColorStop(1,"#efe9da");
-      ctx.fillStyle=pg2;
-      ctx.beginPath();
-      if(ctx.roundRect) ctx.roundRect(m.pad-m.cell*.3,m.pad-m.cell*.3,size-(m.pad-m.cell*.3)*2,size-(m.pad-m.cell*.3)*2,size*.02);
-      else ctx.rect(m.pad,m.pad,size-m.pad*2,size-m.pad*2);
-      ctx.fill();
-      ctx.globalAlpha=paperA*.55;
-      ctx.strokeStyle="#b8b09a"; ctx.lineWidth=1;
-      for(var i=0;i<7;i++){
-        ctx.beginPath();
-        ctx.moveTo(m.pad+size*i/7,m.pad);
-        ctx.bezierCurveTo(m.pad+size*i/7+18,size*.35,m.pad+size*i/7-14,size*.65,m.pad+size*i/7+8,size-m.pad);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-  }
-  if(bead.phase==="ironing") drawIron(ctx,size);
-}
-function drawIron(ctx,size){
-  var ix=bead.iron.x*size, iy=bead.iron.y*size, s=size*.30;
+  var showPattern=S.view==="pattern"&&S.stage==="edit";
   ctx.save();
-  ctx.translate(ix,iy); ctx.rotate(bead.iron.angle);
-  /* shadow */
-  ctx.beginPath(); ctx.ellipse(s*.04,s*.34,s*.52,s*.16,0,0,6.29);
-  ctx.fillStyle="rgba(50,45,35,.3)"; ctx.fill();
-  /* soleplate */
-  ctx.beginPath();
-  ctx.moveTo(-s*.52,s*.3);
-  ctx.quadraticCurveTo(-s*.55,-s*.05,-s*.18,-s*.3);
-  ctx.quadraticCurveTo(0,-s*.52,s*.2,-s*.3);
-  ctx.quadraticCurveTo(s*.55,-s*.02,s*.52,s*.3);
-  ctx.closePath();
-  var g=ctx.createLinearGradient(-s*.5,-s*.5,s*.5,s*.35);
-  g.addColorStop(0,"#f4f6f8"); g.addColorStop(.5,"#c8ccd2"); g.addColorStop(1,"#9aa0a8");
-  ctx.fillStyle=g; ctx.fill();
-  ctx.strokeStyle="rgba(70,75,85,.55)"; ctx.lineWidth=1.4; ctx.stroke();
-  /* body */
-  ctx.beginPath();
-  ctx.moveTo(-s*.42,s*.24);
-  ctx.quadraticCurveTo(-s*.42,-s*.12,-s*.1,-s*.3);
-  ctx.quadraticCurveTo(0,-s*.42,s*.12,-s*.3);
-  ctx.quadraticCurveTo(s*.42,-s*.1,s*.42,s*.24);
-  ctx.closePath();
-  var g2=ctx.createLinearGradient(0,-s*.45,0,s*.3);
-  g2.addColorStop(0,"#fdfbf7"); g2.addColorStop(1,"#e3ddd0");
-  ctx.fillStyle=g2; ctx.fill();
-  ctx.strokeStyle="rgba(120,112,95,.4)"; ctx.stroke();
-  /* handle */
-  ctx.beginPath();
-  ctx.moveTo(-s*.3,-s*.18);
-  ctx.quadraticCurveTo(0,-s*.62,s*.3,-s*.18);
-  ctx.lineWidth=s*.13; ctx.lineCap="round";
-  ctx.strokeStyle="#3a3833"; ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-s*.3,-s*.2);
-  ctx.quadraticCurveTo(0,-s*.62,s*.3,-s*.2);
-  ctx.lineWidth=s*.045; ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.stroke();
-  /* heat light */
-  ctx.beginPath(); ctx.arc(0,s*.1,s*.05,0,6.29);
-  ctx.fillStyle=bead.iron.down?"#e8542e":"#f0a03c"; ctx.fill();
+  /* 成品视角变换：俯视 / 45° / 侧面 / 旋转（含背面） */
+  if(S.stage==="after"){
+    var cx0=g.ox+S.W*g.cell/2,cy0=g.oy+S.H*g.cell/2;
+    var sy=S.tilt==="45"?.62:(S.tilt==="side"?.30:1);
+    var sx=Math.cos(S.yaw*Math.PI/180);
+    if(Math.abs(sx)<.08)sx=.08*Math.sign(sx||1);
+    ctx.translate(cx0,cy0);ctx.scale(sx,sy);ctx.translate(-cx0,-cy0);
+  }
+  if(!showPattern&&g.cell>6&&S.stage!=="after"){
+    for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++){
+      if(S.cells[idx(x,y)]>=0)continue;
+      var px=g.ox+(x+.5)*g.cell,py=g.oy+(y+.5)*g.cell;
+      ctx.beginPath();ctx.arc(px,py,g.cell*.105,0,6.29);
+      ctx.fillStyle="rgba(150,143,124,.55)";ctx.fill();
+      ctx.beginPath();ctx.arc(px-g.cell*.03,py-g.cell*.03,g.cell*.05,0,6.29);
+      ctx.fillStyle="rgba(255,255,255,.8)";ctx.fill();
+    }
+  }
+  if(showPattern){drawPattern(ctx,g);}
+  else{
+    if(S.stage==="edit"&&S.guide){
+      S.guide.forEach(function(ci,i){
+        if(S.cells[i]>=0)return;
+        var gx=i%S.W,gy=Math.floor(i/S.W);
+        ctx.beginPath();ctx.arc(g.ox+(gx+.5)*g.cell,g.oy+(gy+.5)*g.cell,g.cell*.44,0,6.29);
+        ctx.globalAlpha=.30;ctx.fillStyle=PALETTE[ci].hex;ctx.fill();ctx.globalAlpha=1;
+        ctx.strokeStyle="rgba(70,65,55,.28)";ctx.lineWidth=1;ctx.stroke();
+        ctx.beginPath();ctx.arc(g.ox+(gx+.5)*g.cell,g.oy+(gy+.5)*g.cell,g.cell*.13,0,6.29);
+        ctx.fillStyle="rgba(70,65,55,.22)";ctx.fill();
+      });
+    }
+    if(S.compare&&S.stage==="after"){
+      var splitX=g.ox+S.W*g.cell*S.comparePos;
+      ctx.save();ctx.beginPath();ctx.rect(g.ox-pad,g.oy-pad,splitX-(g.ox-pad),S.H*g.cell+pad*2);ctx.clip();
+      drawArt(ctx,g,0,now);ctx.restore();
+      ctx.save();ctx.beginPath();ctx.rect(splitX,g.oy-pad,g.ox+S.W*g.cell+pad-splitX,S.H*g.cell+pad*2);ctx.clip();
+      drawArt(ctx,g,null,now);ctx.restore();
+      ctx.strokeStyle="rgba(44,42,38,.7)";ctx.lineWidth=2;ctx.beginPath();
+      ctx.moveTo(splitX,g.oy-pad);ctx.lineTo(splitX,g.oy+S.H*g.cell+pad);ctx.stroke();
+      ctx.fillStyle="rgba(44,42,38,.85)";ctx.font="600 11px sans-serif";ctx.textAlign="left";
+      ctx.fillText("BEFORE",g.ox-pad+8,g.oy-pad+16);
+      ctx.textAlign="right";ctx.fillText("AFTER",g.ox+S.W*g.cell+pad-8,g.oy-pad+16);
+    }else{
+      drawArt(ctx,g,null,now);
+    }
+    if(S.unknown.size&&S.stage==="edit"){
+      ctx.strokeStyle="#b03a2e";ctx.lineWidth=1.4;
+      S.unknown.forEach(function(i){
+        var ux=i%S.W,uy=Math.floor(i/S.W);
+        ctx.strokeRect(g.ox+ux*g.cell+1,g.oy+uy*g.cell+1,g.cell-2,g.cell-2);
+        if(g.cell>=12){ctx.fillStyle="#b03a2e";ctx.font="700 "+g.cell*.5+"px sans-serif";
+          ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.fillText("?",g.ox+(ux+.5)*g.cell,g.oy+(uy+.5)*g.cell);}
+      });
+    }
+  }
+  /* 选区 */
+  if(S.sel&&S.stage==="edit"){
+    var s=S.sel;
+    ctx.strokeStyle="#b03a2e";ctx.lineWidth=1.6;ctx.setLineDash([5,4]);
+    ctx.strokeRect(g.ox+s.x0*g.cell,g.oy+s.y0*g.cell,(s.x1-s.x0+1)*g.cell,(s.y1-s.y0+1)*g.cell);
+    ctx.setLineDash([]);
+  }
+  /* 烫纸 + 熨斗 */
+  if(S.stage==="iron"||S.peel>=0){
+    var peelP=S.peel>=0?clamp(S.peel,0,1):0;
+    ctx.save();
+    if(S.peel>=0){
+      ctx.beginPath();
+      var cut=g.ox-pad+(S.W*g.cell+pad*2)*peelP;
+      ctx.rect(cut,g.oy-pad,g.ox+S.W*g.cell+pad-cut,S.H*g.cell+pad*2);ctx.clip();
+    }
+    ctx.globalAlpha=.30;
+    var pg=ctx.createLinearGradient(g.ox,g.oy,g.ox+S.W*g.cell,g.oy+S.H*g.cell);
+    pg.addColorStop(0,"#ffffff");pg.addColorStop(1,"#efe9da");
+    ctx.fillStyle=pg;
+    ctx.fillRect(g.ox-pad*.7,g.oy-pad*.7,S.W*g.cell+pad*1.4,S.H*g.cell+pad*1.4);
+    ctx.globalAlpha=.16;ctx.strokeStyle="#b8b09a";ctx.lineWidth=1;
+    for(var wi=0;wi<7;wi++){
+      ctx.beginPath();
+      var wx=g.ox+S.W*g.cell*wi/7;
+      ctx.moveTo(wx,g.oy);
+      ctx.bezierCurveTo(wx+16,g.oy+S.H*g.cell*.35,wx-12,g.oy+S.H*g.cell*.65,wx+7,g.oy+S.H*g.cell);
+      ctx.stroke();
+    }
+    ctx.restore();
+    if(S.stage==="iron"){
+      var ix=g.ox+S.iron.x*S.W*g.cell,iy=g.oy+S.iron.y*S.H*g.cell;
+      var isz=clamp(g.cell*5.2,90,190);
+      if(S.iron.down){ /* 轻微热量提示 */
+        var hg2=ctx.createRadialGradient(ix,iy,4,ix,iy,isz*.62);
+        hg2.addColorStop(0,"rgba(232,84,46,.16)");hg2.addColorStop(1,"rgba(232,84,46,0)");
+        ctx.fillStyle=hg2;ctx.beginPath();ctx.arc(ix,iy,isz*.62,0,6.29);ctx.fill();
+      }
+      drawIronShape(ctx,ix,iy,isz,S.iron.down,S.iron.angle);
+    }
+  }
   ctx.restore();
 }
 
-/* ----- bead interaction ----- */
-var beadStroke=null;
-function eventCell(e){
-  var rect=boardCanvas.getBoundingClientRect();
-  var m=boardMetrics();
-  var px=(e.clientX-rect.left)/rect.width*m.size;
-  var py=(e.clientY-rect.top)/rect.height*m.size;
-  var x=Math.floor((px-m.pad)/m.cell), y=Math.floor((py-m.pad)/m.cell);
-  return {x:x,y:y,fx:px/m.size,fy:py/m.size,
-          inside:x>=0&&x<BEAD_GRID&&y>=0&&y<BEAD_GRID};
+/* ---------- UI / materials ---------- */
+function materialCounts(){
+  var counts={};
+  for(var i=0;i<S.cells.length;i++)if(S.cells[i]>=0)counts[S.cells[i]]=(counts[S.cells[i]]||0)+1;
+  return Object.keys(counts).map(function(k){return {idx:+k,n:counts[k]};})
+    .sort(function(a,b){return b.n-a.n;});
 }
-function applyTool(cell,first){
-  if(!cell.inside) return;
-  var k=beadKey(cell.x,cell.y), cur=bead.cells[k];
-  if(bead.tool==="erase"){
-    if(cur){ delete bead.cells[k]; Audio8.bead(true); beadStroke.changed=true; updateBeadUI(); }
-    return;
-  }
-  if(cur&&cur.color===bead.color){
-    if(first){ /* tap a placed bead to take it off */
-      delete bead.cells[k]; Audio8.bead(true);
-      beadStroke.changed=true; beadStroke.mode="erase";
-      updateBeadUI();
+function escHtml(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function updateMaterials(){
+  var list=materialCounts(),total=beadTotal();
+  $("matSummary").textContent=total?
+    ("共 "+total+" 颗 · "+list.length+" 种颜色 · 约 "+(S.W*.5).toFixed(1)+" × "+(S.H*.5).toFixed(1)+" cm（按 5mm 豆估算）"):
+    "还没有豆子";
+  var html="";
+  list.forEach(function(m){
+    var c=PALETTE[m.idx];
+    html+='<div class="mi"><span class="sw" style="background:'+c.hex+'"></span><span>'+c.code+" "+escHtml(c.name)+
+      '</span><b>'+m.n+' 颗</b><span class="pc">'+(m.n/total*100).toFixed(1)+'%</span></div>';
+  });
+  $("matList").innerHTML=html||'<div style="color:var(--muted);font-size:12.5px">放豆或导入图片后这里自动统计。</div>';
+}
+function updateStudioUI(){
+  var total=beadTotal();
+  $("undoBtn2").disabled=!S.undo.length||S.stage!=="edit";
+  $("redoBtn").disabled=!S.redo.length||S.stage!=="edit";
+  $("colorDock").hidden=S.stage!=="edit";
+  $("toolBar").hidden=S.stage!=="edit";
+  $("ironBar").hidden=S.stage!=="iron";
+  $("meltBar").hidden=S.stage==="edit";
+  $("afterBar").hidden=S.stage!=="after";
+  ["stageEdit","stageIron","stageAfter"].forEach(function(id,i){
+    $(id).setAttribute("aria-pressed",["edit","iron","after"][i]===S.stage?"true":"false");
+  });
+  $("viewPattern").setAttribute("aria-pressed",S.view==="pattern"?"true":"false");
+  $("viewPhysical").setAttribute("aria-pressed",S.view==="physical"?"true":"false");
+  var pct=S.target>0?Math.round(clamp(avgMelt()/S.target,0,1)*100):0;
+  if(S.stage==="edit"){
+    if(S.guide&&S.guide.size){
+      var covered=0;S.guide.forEach(function(_,i){if(S.cells[i]>=0)covered++;});
+      setStatus((S.guideName||"图案")+" · 已放 "+covered+" / "+S.guide.size+" 颗",
+        covered>=S.guide.size?"拼满啦，去熨烫吧":"照半透明底图放豆");
+      $("studioProgress").style.width=(covered/S.guide.size*100)+"%";
+    }else{
+      setStatus(S.W+"×"+S.H+" 画布 · 已放 "+total+" 颗",
+        S.unknown.size?("有 "+S.unknown.size+" 格待确认（红框 ?）"):"导入图片或直接放豆");
+      $("studioProgress").style.width=Math.min(100,total/2)+"%";
     }
+  }else if(S.stage==="iron"){
+    setStatus("FUSING · 已融合 "+pct+"%",S.iron.auto?(S.iron.paused?"已暂停":"自动熨烫中…"):"按住拖动熨斗，停留处先融化");
+    $("studioProgress").style.width=pct+"%";
+    $("ironFinish").disabled=pct<70;
+    $("ironPause").disabled=!S.iron.auto;
+    $("ironPause").textContent=S.iron.paused?"继续":"暂停";
+    $("ironAuto").textContent=S.iron.auto?"自动熨烫中…":"自动熨烫";
+  }else{
+    setStatus("AFTER · 熔融 "+Math.round(avgMelt()*100)+"%","拖旋转看背面，侧面看厚度");
+    $("studioProgress").style.width="100%";
+  }
+  $("meltVal").textContent=Math.round(S.target*100)+"%";
+  updateMaterials();
+}
+function buildPalette(){
+  var el=$("palette2"),sl=el.scrollLeft;el.innerHTML="";
+  PALETTE.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.style.background="radial-gradient(circle at 35% 30%,"+shade(c.hex,1.25)+","+c.hex+" 55%,"+shade(c.hex,.75)+")";
+    b.title=c.code+" "+c.name+" "+c.hex;
+    b.setAttribute("aria-label",c.code+" "+c.name);
+    b.setAttribute("aria-pressed",i===S.color?"true":"false");
+    b.addEventListener("click",function(){Audio8.ensure();selectColor(i);Audio8.bead(false);});
+    el.appendChild(b);
+  });
+  var cur=PALETTE[S.color];
+  if(cur)$("curColorName").textContent=cur.code+" "+cur.name+" "+cur.hex;
+  el.scrollLeft=sl;
+  var sel=el.children[S.color];
+  if(sel&&el.clientWidth){
+    var l=sel.offsetLeft,r=l+sel.offsetWidth;
+    if(l<el.scrollLeft+6||r>el.scrollLeft+el.clientWidth-6)
+      el.scrollLeft=Math.max(0,l-(el.clientWidth-sel.offsetWidth)/2);
+  }
+}
+function selectColor(i){
+  S.color=i;
+  if(S.tool==="erase"||S.tool==="pick")setTool("brush");
+  buildPalette();
+}
+function setTool(t){
+  S.tool=t;
+  document.querySelectorAll(".toolbar [data-tool]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-tool")===t?"true":"false");
+  });
+}
+document.querySelectorAll(".toolbar [data-tool]").forEach(function(b){
+  b.addEventListener("click",function(){Audio8.ensure();setTool(b.getAttribute("data-tool"));});
+});
+$("undoBtn2").addEventListener("click",function(){
+  if(!S.undo.length)return;
+  S.redo.push(JSON.stringify(serialize()));
+  deserialize(JSON.parse(S.undo.pop()));Audio8.bead(true);
+});
+$("redoBtn").addEventListener("click",function(){
+  if(!S.redo.length)return;
+  S.undo.push(JSON.stringify(serialize()));
+  deserialize(JSON.parse(S.redo.pop()));Audio8.bead(false);
+});
+$("addColor").addEventListener("click",function(){
+  var hex=$("customColor").value;
+  var name=$("customName").value.trim()||"自定义色";
+  var n=PALETTE.filter(function(c){return c.code.charAt(0)==="C";}).length+1;
+  var i=addPaletteColor(hex,name,"CUSTOM","C"+(n<10?"0":"")+n);
+  selectColor(i);markDirty();
+  setStatus("已加入色卡 "+PALETTE[i].code+" "+name,"");
+});
+$("zoomIn").addEventListener("click",function(){S.cam.scale=clamp(S.cam.scale*1.25,.4,8);S.dirty=true;});
+$("zoomOut").addEventListener("click",function(){S.cam.scale=clamp(S.cam.scale/1.25,.4,8);S.dirty=true;});
+$("zoomFit").addEventListener("click",fitCam);
+
+/* templates */
+function guideThumb(guide,W,H){
+  var c=document.createElement("canvas");c.width=c.height=48;
+  var ctx=c.getContext("2d");
+  if(!guide||!guide.size){
+    ctx.strokeStyle="rgba(90,85,70,.5)";ctx.lineWidth=2;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.arc(24,24,15,0,6.29);ctx.stroke();
+    ctx.fillStyle="rgba(90,85,70,.65)";ctx.font="14px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("＋",24,25);
+    return c;
+  }
+  var minX=999,minY=999,maxX=-1,maxY=-1;
+  guide.forEach(function(_,i){var x=i%W,y=Math.floor(i/W);
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);});
+  var w=maxX-minX+1,h=maxY-minY+1,cell=42/Math.max(w,h);
+  var ox=(48-w*cell)/2,oy=(48-h*cell)/2;
+  guide.forEach(function(ci,i){var x=i%W,y=Math.floor(i/W);
+    ctx.beginPath();ctx.arc(ox+(x-minX+.5)*cell,oy+(y-minY+.5)*cell,cell*.46,0,6.29);
+    ctx.fillStyle=PALETTE[ci].hex;ctx.fill();});
+  return c;
+}
+function loadTemplate(t){
+  pushUndo();
+  newGrid(24,24,false);
+  S.guide=t.rows.length?rowsToGuide(t.rows,24,24):null;
+  S.guideName=t.name;S.name=t.name==="空白"?"自由拼":t.name;
+  $("workName").value=S.name;
+  setStage("edit");
+  if(S.guide){
+    var counts={};S.guide.forEach(function(ci){counts[ci]=(counts[ci]||0)+1;});
+    var best=-1,bn=0;for(var k in counts)if(counts[k]>bn){bn=counts[k];best=+k;}
+    if(best>=0)selectColor(best);
+  }
+  closeFolds();$("beadView").scrollTo({top:0,behavior:"smooth"});
+  markDirty();
+}
+(function buildTemplates(){
+  var row=$("tplRow");
+  TEMPLATES.forEach(function(t){
+    var b=document.createElement("button");
+    var guide=t.rows.length?rowsToGuide(t.rows,24,24):null;
+    b.appendChild(guideThumb(guide,24,24));
+    b.appendChild(document.createTextNode(t.name));
+    b.addEventListener("click",function(){Audio8.ensure();loadTemplate(t);Audio8.bead(false);});
+    row.appendChild(b);
+  });
+})();
+$("fillGuide").addEventListener("click",function(){
+  if(!S.guide||!S.guide.size){setStatus("当前没有底图","先选入门图案或导入图片");return;}
+  pushUndo();
+  S.guide.forEach(function(ci,i){S.cells[i]=ci;S.melt[i]=0;S.born[i]=performance.now();});
+  Audio8.bead(false);closeFolds();$("beadView").scrollTo({top:0,behavior:"smooth"});markDirty();
+});
+$("loadTest").addEventListener("click",function(){
+  pushUndo();
+  newGrid(20,20,false);
+  S.guide=rowsToGuide(TEST20,20,20);S.guideName="20×20 测试图";S.name="熔融测试图";
+  $("workName").value=S.name;
+  S.guide.forEach(function(ci,i){S.cells[i]=ci;S.melt[i]=0;});
+  S.guide=null;
+  setStage("iron");S.target=1;$("meltSlider").value=100;
+  setStatus("20×20 测试图已载入","点轻度/标准/深度，或拖熔融滑块看四态");
+  closeFolds();$("beadView").scrollTo({top:0,behavior:"smooth"});
+  markDirty();
+});
+
+/* ---------- stages & melt ---------- */
+function setStage(st){
+  if(st==="iron"&&beadTotal()<4){setStatus("先放几颗豆再熨烫","至少 4 颗");return;}
+  if(st==="after"&&beadTotal()<1){setStatus("还没有作品","先拼一幅再看成品");return;}
+  S.stage=st;S.peel=-1;S.cooling=false;
+  if(st==="iron"){S.iron.auto=false;S.iron.paused=false;S.iron.down=false;}
+  S.dirty=true;updateStudioUI();
+}
+$("stageEdit").addEventListener("click",function(){Audio8.ensure();setStage("edit");});
+$("stageIron").addEventListener("click",function(){Audio8.ensure();setStage("iron");});
+$("stageAfter").addEventListener("click",function(){Audio8.ensure();setStage("after");});
+$("viewPattern").addEventListener("click",function(){S.view="pattern";S.dirty=true;updateStudioUI();});
+$("viewPhysical").addEventListener("click",function(){S.view="physical";S.dirty=true;updateStudioUI();});
+function setMeltPreview(v){
+  /* 档位/滑块：把全体豆子预览到该熔融程度（熨烫时则作为加热上限） */
+  S.target=v;
+  for(var i=0;i<S.cells.length;i++)if(S.cells[i]>=0)S.melt[i]=v;
+  $("meltSlider").value=Math.round(v*100);
+  S.dirty=true;updateStudioUI();scheduleAutosave();
+}
+document.querySelectorAll("[data-melt]").forEach(function(b){
+  b.addEventListener("click",function(){Audio8.ensure();setMeltPreview(parseFloat(b.getAttribute("data-melt")));Audio8.sizzle(.5);});
+});
+$("meltSlider").addEventListener("input",function(){setMeltPreview(this.value/100);});
+document.querySelectorAll("[data-tilt]").forEach(function(b){
+  b.addEventListener("click",function(){
+    S.tilt=b.getAttribute("data-tilt");
+    document.querySelectorAll("[data-tilt]").forEach(function(o){
+      o.setAttribute("aria-pressed",o===b?"true":"false");});
+    S.dirty=true;
+  });
+});
+$("compareBtn").addEventListener("click",function(){
+  S.compare=!S.compare;
+  this.setAttribute("aria-pressed",S.compare?"true":"false");
+  $("compareSlider").hidden=!S.compare;S.dirty=true;
+});
+$("compareSlider").addEventListener("input",function(){S.comparePos=this.value/100;S.dirty=true;});
+$("yawSlider").addEventListener("input",function(){S.yaw=+this.value;S.dirty=true;});
+$("reIron").addEventListener("click",function(){
+  for(var i=0;i<S.melt.length;i++)S.melt[i]=0;
+  setStage("iron");markDirty();
+});
+
+/* ironing: local heat + diffusion */
+function applyHeat(dt){
+  if(S.stage!=="iron"||!S.iron.down||S.peel>=0)return;
+  var g=boardGeom();
+  var ix=g.ox+S.iron.x*S.W*g.cell,iy=g.oy+S.iron.y*S.H*g.cell;
+  var radius=g.cell*2.7,touched=0,heated=[];
+  var x0=Math.max(0,Math.floor((ix-radius-g.ox)/g.cell)),x1=Math.min(S.W-1,Math.ceil((ix+radius-g.ox)/g.cell));
+  var y0=Math.max(0,Math.floor((iy-radius-g.oy)/g.cell)),y1=Math.min(S.H-1,Math.ceil((iy+radius-g.oy)/g.cell));
+  for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){
+    var i=idx(x,y);if(S.cells[i]<0)continue;
+    var cx=g.ox+(x+.5)*g.cell,cy=g.oy+(y+.5)*g.cell;
+    var d=Math.hypot(cx-ix,cy-iy);
+    if(d<radius&&S.melt[i]<S.target){
+      S.melt[i]=Math.min(S.target,S.melt[i]+dt*.62*(1-d/radius*.55));
+      touched++;heated.push(i);
+    }
+  }
+  /* 热量向邻居扩散 */
+  heated.forEach(function(i){
+    var x=i%S.W,y=Math.floor(i/S.W);
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+      var nx=x+d[0],ny=y+d[1];if(!inGrid(nx,ny))return;
+      var ni=idx(nx,ny);
+      if(S.cells[ni]>=0&&S.melt[ni]<S.melt[i])
+        S.melt[ni]=Math.min(S.target,S.melt[ni]+(S.melt[i]-S.melt[ni])*dt*1.6);
+    });
+  });
+  if(touched){Audio8.sizzle(clamp(touched/16,.25,1));S.dirty=true;updateStudioUI();}
+}
+function occupiedBBox(){
+  var minX=S.W,minY=S.H,maxX=-1,maxY=-1;
+  for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++)if(S.cells[idx(x,y)]>=0){
+    minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+  return maxX<0?null:{minX:minX,minY:minY,maxX:maxX,maxY:maxY};
+}
+function autoIronStep(dt){
+  if(!S.iron.auto||S.iron.paused||S.stage!=="iron")return;
+  var bb=occupiedBBox();if(!bb){S.iron.auto=false;return;}
+  var rows=Math.max(1,Math.round((bb.maxY-bb.minY+1)/3));
+  var totalTime=rows*2.6;
+  S.iron.t+=dt;
+  var p=clamp(S.iron.t/totalTime,0,1);
+  var rowF=p*rows,row=Math.min(rows-1,Math.floor(rowF)),fr=rowF-row;
+  var y=(bb.minY+(row+.5)*(bb.maxY-bb.minY+1)/rows)/S.H;
+  var x01=row%2===0?fr:1-fr;
+  var x=(bb.minX+x01*(bb.maxX-bb.minX+1))/S.W;
+  var dx=x-S.iron.x,dy=y-S.iron.y;
+  if(Math.hypot(dx,dy)>.003)S.iron.angle=lerp(S.iron.angle,Math.atan2(dy,dx)+Math.PI/2,.2);
+  S.iron.x=x;S.iron.y=y;S.iron.down=true;
+  if(Math.random()<dt*3)Audio8.rustle(.35);
+  if(p>=1){
+    S.iron.auto=false;S.iron.down=false;
+    setStatus("自动熨烫完成","点「冷却揭纸」看成品");
+    updateStudioUI();
+  }
+  S.dirty=true;
+}
+$("ironAuto").addEventListener("click",function(){
+  Audio8.ensure();
+  if(S.iron.auto)return;
+  /* 从当前熔融状态继续；已全融则重播 */
+  if(avgMelt()>=S.target-.01)for(var i=0;i<S.melt.length;i++)S.melt[i]=0;
+  S.iron.auto=true;S.iron.paused=false;S.iron.t=0;
+  Audio8.sizzle(.7);updateStudioUI();
+});
+$("ironPause").addEventListener("click",function(){
+  S.iron.paused=!S.iron.paused;S.iron.down=!S.iron.paused;updateStudioUI();
+});
+$("ironReplay").addEventListener("click",function(){
+  for(var i=0;i<S.melt.length;i++)S.melt[i]=0;
+  S.iron.auto=true;S.iron.paused=false;S.iron.t=0;S.dirty=true;updateStudioUI();
+});
+$("ironCancel").addEventListener("click",function(){
+  S.iron.auto=false;S.iron.down=false;setStage("edit");
+});
+$("ironFinish").addEventListener("click",function(){
+  Audio8.ensure();S.iron.auto=false;S.iron.down=false;
+  S.peel=0;S.cooling=true;Audio8.peel();
+  if(navigator.vibrate)navigator.vibrate([12,40,18]);
+});
+function finishCooling(){
+  S.peel=-1;S.cooling=false;
+  setStage("after");
+  addToCollection(S.name,beadTotal(),pieceThumb());
+  setStatus("冷却完成 · 成品已进收藏架","保存作品可刷新恢复");
+}
+
+/* ---------- editing ops ---------- */
+$("mirrorH").addEventListener("click",function(){mirror(true);});
+$("mirrorV").addEventListener("click",function(){mirror(false);});
+function mirror(horizontal){
+  pushUndo();
+  var cells=new Int16Array(S.cells),melt=new Float32Array(S.melt);
+  for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++){
+    var sx=horizontal?S.W-1-x:x,sy=horizontal?y:S.H-1-y;
+    S.cells[idx(x,y)]=cells[idx(sx,sy)];S.melt[idx(x,y)]=melt[idx(sx,sy)];
+  }
+  if(S.guide){var ng=new Map();S.guide.forEach(function(ci,i){
+    var gx=i%S.W,gy=Math.floor(i/S.W);
+    ng.set(idx(horizontal?S.W-1-gx:gx,horizontal?gy:S.H-1-gy),ci);});S.guide=ng;}
+  Audio8.bead(false);markDirty();
+}
+$("copySel").addEventListener("click",function(){
+  if(!S.sel){setStatus("先用「选区」框一块","");return;}
+  var s=S.sel,w=s.x1-s.x0+1,h=s.y1-s.y0+1,data=[];
+  for(var y=s.y0;y<=s.y1;y++)for(var x=s.x0;x<=s.x1;x++)data.push(S.cells[idx(x,y)]);
+  S.clip={w:w,h:h,data:data};
+  setStatus("已复制 "+w+"×"+h+" 选区","点「粘贴」放到左上角，可再拖选区定位");
+});
+$("pasteSel").addEventListener("click",function(){
+  if(!S.clip){setStatus("还没有复制内容","先框选区再复制");return;}
+  pushUndo();
+  var ox=S.sel?S.sel.x0:0,oy=S.sel?S.sel.y0:0;
+  for(var y=0;y<S.clip.h;y++)for(var x=0;x<S.clip.w;x++){
+    if(!inGrid(ox+x,oy+y))continue;
+    var v=S.clip.data[y*S.clip.w+x];
+    if(v>=0){S.cells[idx(ox+x,oy+y)]=v;S.melt[idx(ox+x,oy+y)]=0;S.born[idx(ox+x,oy+y)]=performance.now();}
+  }
+  Audio8.bead(false);markDirty();
+});
+$("replaceSel").addEventListener("click",function(){
+  pushUndo();var n=0;
+  var x0=S.sel?S.sel.x0:0,x1=S.sel?S.sel.x1:S.W-1,y0=S.sel?S.sel.y0:0,y1=S.sel?S.sel.y1:S.H-1;
+  for(var y=y0;y<=y1;y++)for(var x=x0;x<=x1;x++){
+    var i=idx(x,y);
+    if(S.cells[i]>=0&&S.cells[i]!==S.color){S.cells[i]=S.color;n++;}
+  }
+  setStatus("已替换 "+n+" 颗为 "+PALETTE[S.color].code+" "+PALETTE[S.color].name,S.sel?"（选区内）":"（全图）");
+  Audio8.bead(false);markDirty();
+});
+$("clearBoard").addEventListener("click",function(){
+  if(!beadTotal())return;
+  pushUndo();S.cells.fill(-1);S.melt.fill(0);S.unknown.clear();
+  Audio8.bead(true);markDirty();
+});
+$("resizeGrid").addEventListener("click",function(){
+  var W=clamp(parseInt($("gridW").value,10)||24,8,160);
+  var H=clamp(parseInt($("gridH").value,10)||24,8,160);
+  pushUndo();newGrid(W,H,true);S.guide=null;markDirty();
+});
+
+/* pointer interaction: draw / erase / fill / pick / select / pan / pinch / iron */
+var pointers=new Map(),stroke=null,pinchState=null;
+function eventPos(e){
+  var rect=boardCanvas.getBoundingClientRect();
+  return {px:e.clientX-rect.left,py:e.clientY-rect.top};
+}
+function eventCell(e){
+  var p=eventPos(e),g=boardGeom();
+  var x=Math.floor((p.px-g.ox)/g.cell),y=Math.floor((p.py-g.oy)/g.cell);
+  return {x:x,y:y,px:p.px,py:p.py,inside:inGrid(x,y)};
+}
+function paintCell(x,y,first){
+  if(!inGrid(x,y))return;
+  var i=idx(x,y);
+  if(S.tool==="erase"){
+    if(S.cells[i]>=0){S.cells[i]=-1;S.melt[i]=0;S.unknown.delete(i);Audio8.bead(true);stroke.changed=true;}
     return;
   }
-  bead.cells[k]={color:bead.color,heat:0,at:performance.now()};
+  if(S.cells[i]===S.color){
+    if(first){S.cells[i]=-1;S.melt[i]=0;Audio8.bead(true);stroke.changed=true;stroke.mode="erase";}
+    return;
+  }
+  S.cells[i]=S.color;S.melt[i]=0;S.born[i]=performance.now();S.unknown.delete(i);
+  Audio8.bead(false);stroke.changed=true;
+  if(navigator.vibrate)navigator.vibrate(3);
+}
+function floodFill(x,y){
+  var target=S.cells[idx(x,y)];
+  if(target===S.color)return;
+  var stack=[[x,y]],seen=new Set();
+  while(stack.length){
+    var cur=stack.pop(),cx=cur[0],cy=cur[1],i=idx(cx,cy);
+    if(seen.has(i)||S.cells[i]!==target)continue;
+    seen.add(i);S.cells[i]=S.color;S.melt[i]=0;S.unknown.delete(i);
+    if(cx>0)stack.push([cx-1,cy]);if(cx<S.W-1)stack.push([cx+1,cy]);
+    if(cy>0)stack.push([cx,cy-1]);if(cy<S.H-1)stack.push([cx,cy+1]);
+  }
   Audio8.bead(false);
-  beadStroke.changed=true;
-  if(navigator.vibrate) navigator.vibrate(4);
-  updateBeadUI();
 }
 boardCanvas.addEventListener("pointerdown",function(e){
   Audio8.ensure();
   boardCanvas.setPointerCapture(e.pointerId);
-  var cell=eventCell(e);
-  if(bead.phase==="ironing"){
-    bead.iron.down=true; bead.iron.seen=true;
-    bead.iron.x=clamp(cell.fx,.08,.92); bead.iron.y=clamp(cell.fy,.08,.92);
+  pointers.set(e.pointerId,eventPos(e));
+  if(pointers.size===2){
+    var pts=Array.from(pointers.values());
+    pinchState={d:Math.hypot(pts[0].px-pts[1].px,pts[0].py-pts[1].py),
+      mx:(pts[0].px+pts[1].px)/2,my:(pts[0].py+pts[1].py)/2,scale:S.cam.scale,ox:S.cam.ox,oy:S.cam.oy};
+    stroke=null;return;
+  }
+  var cell=eventCell(e),g=boardGeom();
+  if(S.stage==="iron"){
+    S.iron.auto=false;S.iron.down=true;
+    S.iron.x=clamp((cell.px-g.ox)/(S.W*g.cell),0,1);
+    S.iron.y=clamp((cell.py-g.oy)/(S.H*g.cell),0,1);
+    S.dirty=true;return;
+  }
+  if(S.stage!=="edit")return;
+  if(S.tool==="pan"){stroke={id:e.pointerId,mode:"pan",last:cell};return;}
+  if(!cell.inside)return;
+  if(S.tool==="pick"){
+    var v=S.cells[idx(cell.x,cell.y)];
+    if(v>=0){selectColor(v);setTool("brush");setStatus("吸到 "+PALETTE[v].code+" "+PALETTE[v].name,"");}
     return;
   }
-  if(bead.phase!=="placing") return;
-  snapshot();
-  beadStroke={id:e.pointerId,changed:false,mode:bead.tool,last:cell};
-  applyTool(cell,true);
+  if(S.tool==="select"){
+    stroke={id:e.pointerId,mode:"select",start:cell};
+    S.sel={x0:cell.x,y0:cell.y,x1:cell.x,y1:cell.y};S.dirty=true;return;
+  }
+  pushUndo();
+  stroke={id:e.pointerId,mode:S.tool,last:cell,changed:false};
+  if(S.tool==="fill"){floodFill(cell.x,cell.y);stroke.changed=true;markDirty();}
+  else{paintCell(cell.x,cell.y,true);S.dirty=true;updateStudioUI();}
 });
 boardCanvas.addEventListener("pointermove",function(e){
-  var cell=eventCell(e);
-  if(bead.phase==="ironing"){
-    var nx=clamp(cell.fx,.08,.92), ny=clamp(cell.fy,.08,.92);
-    var dx=nx-bead.iron.x, dy=ny-bead.iron.y;
-    if(Math.hypot(dx,dy)>.004)
-      bead.iron.angle=lerp(bead.iron.angle,Math.atan2(dy,dx)+Math.PI/2,.35);
-    bead.iron.x=nx; bead.iron.y=ny; bead.iron.seen=true;
-    return;
+  if(pointers.has(e.pointerId))pointers.set(e.pointerId,eventPos(e));
+  if(pinchState&&pointers.size>=2){
+    var pts=Array.from(pointers.values());
+    var d=Math.hypot(pts[0].px-pts[1].px,pts[0].py-pts[1].py);
+    var mx=(pts[0].px+pts[1].px)/2,my=(pts[0].py+pts[1].py)/2;
+    S.cam.scale=clamp(pinchState.scale*d/Math.max(20,pinchState.d),.4,8);
+    S.cam.ox=pinchState.ox+(mx-pinchState.mx);
+    S.cam.oy=pinchState.oy+(my-pinchState.my);
+    S.dirty=true;return;
   }
-  if(!beadStroke||beadStroke.id!==e.pointerId||bead.phase!=="placing") return;
-  /* interpolate so fast drags lay a continuous line */
-  var last=beadStroke.last;
-  var steps=Math.max(Math.abs(cell.x-last.x),Math.abs(cell.y-last.y));
-  for(var i=1;i<=steps;i++){
-    var c={x:Math.round(lerp(last.x,cell.x,i/steps)),
-           y:Math.round(lerp(last.y,cell.y,i/steps))};
-    c.inside=c.x>=0&&c.x<BEAD_GRID&&c.y>=0&&c.y<BEAD_GRID;
-    if(beadStroke.mode==="erase"&&bead.tool==="place"){
-      var k=beadKey(c.x,c.y);
-      if(bead.cells[k]){ delete bead.cells[k]; Audio8.bead(true); beadStroke.changed=true; updateBeadUI(); }
-    }else applyTool(c,false);
+  var cell=eventCell(e),g=boardGeom();
+  if(S.stage==="iron"&&S.iron.down&&!S.iron.auto){
+    var nx=clamp((cell.px-g.ox)/(S.W*g.cell),0,1);
+    var ny=clamp((cell.py-g.oy)/(S.H*g.cell),0,1);
+    var dx=nx-S.iron.x,dy=ny-S.iron.y;
+    if(Math.hypot(dx,dy)>.004){
+      S.iron.angle=lerp(S.iron.angle,Math.atan2(dy,dx)+Math.PI/2,.35);
+      if(Math.random()<.3)Audio8.rustle(.3);
+    }
+    S.iron.x=nx;S.iron.y=ny;S.dirty=true;return;
   }
-  beadStroke.last=cell;
+  if(!stroke||stroke.id!==e.pointerId)return;
+  if(stroke.mode==="pan"){
+    S.cam.ox+=cell.px-stroke.last.px;S.cam.oy+=cell.py-stroke.last.py;
+    stroke.last=cell;S.dirty=true;return;
+  }
+  if(stroke.mode==="select"){
+    var cx=clamp(cell.x,0,S.W-1),cy=clamp(cell.y,0,S.H-1);
+    S.sel={x0:Math.min(stroke.start.x,cx),y0:Math.min(stroke.start.y,cy),
+           x1:Math.max(stroke.start.x,cx),y1:Math.max(stroke.start.y,cy)};
+    S.dirty=true;return;
+  }
+  if(stroke.mode==="fill")return;
+  var last=stroke.last;
+  var steps=Math.max(Math.abs(cell.x-last.x),Math.abs(cell.y-last.y),1);
+  for(var s=1;s<=steps;s++){
+    var x=Math.round(lerp(last.x,cell.x,s/steps)),y=Math.round(lerp(last.y,cell.y,s/steps));
+    if(stroke.mode==="erase"&&S.tool==="brush"){
+      if(inGrid(x,y)&&S.cells[idx(x,y)]>=0){
+        S.cells[idx(x,y)]=-1;S.melt[idx(x,y)]=0;Audio8.bead(true);stroke.changed=true;}
+    }else paintCell(x,y,false);
+  }
+  stroke.last=cell;S.dirty=true;updateStudioUI();
 });
-function beadPointerEnd(e){
-  if(bead.phase==="ironing") bead.iron.down=false;
-  if(beadStroke&&beadStroke.id===e.pointerId){
-    if(!beadStroke.changed){ bead.history.pop(); undoBtn.disabled=!bead.history.length; }
-    beadStroke=null;
+function pointerEnd(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size<2)pinchState=null;
+  if(S.stage==="iron"&&!S.iron.auto)S.iron.down=false;
+  if(stroke&&stroke.id===e.pointerId){
+    if((stroke.mode==="brush"||stroke.mode==="erase"||stroke.mode==="fill")&&!stroke.changed){
+      S.undo.pop();
+    }
+    if(stroke.changed)scheduleAutosave();
+    stroke=null;updateStudioUI();
   }
 }
-boardCanvas.addEventListener("pointerup",beadPointerEnd);
-boardCanvas.addEventListener("pointercancel",beadPointerEnd);
+boardCanvas.addEventListener("pointerup",pointerEnd);
+boardCanvas.addEventListener("pointercancel",pointerEnd);
+boardCanvas.addEventListener("wheel",function(e){
+  e.preventDefault();
+  S.cam.scale=clamp(S.cam.scale*(e.deltaY<0?1.12:1/1.12),.4,8);
+  S.dirty=true;
+},{passive:false});
 
-/* ironing heat, applied in the bead render loop */
-function applyHeat(dt){
-  if(bead.phase!=="ironing"||!bead.iron.down) return;
-  var m=boardMetrics();
-  var ix=bead.iron.x*m.size, iy=bead.iron.y*m.size;
-  var radius=m.cell*3.1, touched=0;
-  for(var k in bead.cells){
-    var xy=k.split(","), c=cellCenter(m,+xy[0],+xy[1]);
-    var d=Math.hypot(c[0]-ix,c[1]-iy);
-    if(d<radius){
-      var b=bead.cells[k];
-      var before=b.heat;
-      b.heat=clamp(b.heat+dt*1.15*(1-d/radius*.55),0,1);
-      if(b.heat>before) touched++;
+/* ---------- import: image conversion & pattern recognition ---------- */
+var impMode="A",srcImage=null,srcDataURL=null;
+$("impModeA").addEventListener("click",function(){setImpMode("A");});
+$("impModeB").addEventListener("click",function(){setImpMode("B");});
+function setImpMode(m){
+  impMode=m;
+  $("impModeA").setAttribute("aria-pressed",m==="A"?"true":"false");
+  $("impModeB").setAttribute("aria-pressed",m==="B"?"true":"false");
+  $("impA").hidden=m!=="A";$("impB").hidden=m!=="B";
+  if(srcImage)runImport();
+}
+$("pickFile").addEventListener("click",function(){$("fileInput").click();});
+$("fileInput").addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  $("fileName").textContent=f.name;
+  var reader=new FileReader();
+  reader.onload=function(){
+    srcDataURL=reader.result;
+    var img=new Image();
+    img.onload=function(){
+      srcImage=img;
+      $("srcImg").src=srcDataURL;
+      $("srcPreview").classList.add("on");
+      /* 原图缩略图随作品保存 */
+      var tc=document.createElement("canvas");
+      var sc=Math.min(1,220/Math.max(img.width,img.height));
+      tc.width=Math.max(1,Math.round(img.width*sc));tc.height=Math.max(1,Math.round(img.height*sc));
+      tc.getContext("2d").drawImage(img,0,0,tc.width,tc.height);
+      S.srcThumb=tc.toDataURL("image/jpeg",.8);
+      runImport();
+    };
+    img.onerror=function(){setStatus("这张图读不出来","换 JPG/PNG/WEBP 试试");};
+    img.src=srcDataURL;
+  };
+  reader.readAsDataURL(f);
+  this.value="";
+});
+["impWidth","impHeightMode","impColors","optAlpha","optBg","optOutline","optSmooth","optDither",
+ "recCols","recRows","recCrop","recWhite"].forEach(function(id){
+  $(id).addEventListener("change",function(){
+    $("impWidthCustom").hidden=$("impWidth").value!=="custom";
+    $("impHeight").hidden=$("impHeightMode").value!=="manual";
+    if(srcImage)runImport();
+  });
+});
+$("impWidthCustom").addEventListener("change",function(){if(srcImage)runImport();});
+$("impHeight").addEventListener("change",function(){if(srcImage)runImport();});
+function runImport(){
+  if(!srcImage)return;
+  Audio8.ensure();
+  if(impMode==="A")convertImage();else recognizePattern();
+  drawSrcPattern();
+  setStage("edit");markDirty();
+}
+function drawSrcPattern(){
+  var c=$("srcPattern"),ctx=c.getContext("2d");
+  var cell=Math.min(c.width/S.W,c.height/S.H);
+  var ox=(c.width-cell*S.W)/2,oy=(c.height-cell*S.H)/2;
+  ctx.clearRect(0,0,c.width,c.height);
+  for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++){
+    var v=S.cells[idx(x,y)];if(v<0)continue;
+    ctx.fillStyle=PALETTE[v].hex;
+    ctx.fillRect(ox+x*cell,oy+y*cell,Math.ceil(cell),Math.ceil(cell));
+  }
+}
+function sampleImage(W,H,crop){
+  var c=document.createElement("canvas");c.width=W;c.height=H;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.imageSmoothingEnabled=$("optSmooth").checked;
+  ctx.imageSmoothingQuality="high";
+  var sx=0,sy=0,sw=srcImage.width,sh=srcImage.height;
+  if(crop){sx=sw*crop;sy=sh*crop;sw*=1-2*crop;sh*=1-2*crop;}
+  ctx.drawImage(srcImage,sx,sy,sw,sh,0,0,W,H);
+  return ctx.getImageData(0,0,W,H).data;
+}
+function convertImage(){
+  var W=$("impWidth").value==="custom"?
+    clamp(parseInt($("impWidthCustom").value,10)||40,8,160):parseInt($("impWidth").value,10);
+  var H=$("impHeightMode").value==="manual"?
+    clamp(parseInt($("impHeight").value,10)||40,8,160):
+    clamp(Math.round(W*srcImage.height/srcImage.width),8,160);
+  var maxColors=parseInt($("impColors").value,10);
+  var data=sampleImage(W,H,0);
+  var px=[]; /* {r,g,b,a,lab} */
+  for(var i=0;i<W*H;i++){
+    var r=data[i*4],g=data[i*4+1],b=data[i*4+2],a=data[i*4+3];
+    if($("optOutline").checked){ /* 增强对比保留轮廓 */
+      r=clamp((r-128)*1.16+128,0,255);g=clamp((g-128)*1.16+128,0,255);b=clamp((b-128)*1.16+128,0,255);
+    }
+    px.push({r:r,g:g,b:b,a:a,empty:false,lab:rgbLab(r,g,b)});
+  }
+  if($("optAlpha").checked)px.forEach(function(p){if(p.a<110)p.empty=true;});
+  if($("optBg").checked){ /* 从边缘 flood 去除同色背景 */
+    var corners=[px[0],px[W-1],px[(H-1)*W],px[H*W-1]];
+    var bg={r:0,g:0,b:0};
+    corners.forEach(function(p){bg.r+=p.r/4;bg.g+=p.g/4;bg.b+=p.b/4;});
+    var bgLab=rgbLab(bg.r,bg.g,bg.b),seen=new Set(),stack=[];
+    for(var x=0;x<W;x++){stack.push(x);stack.push((H-1)*W+x);}
+    for(var y=0;y<H;y++){stack.push(y*W);stack.push(y*W+W-1);}
+    while(stack.length){
+      var cur=stack.pop();
+      if(seen.has(cur)||px[cur].empty)continue;
+      if(deltaE00(px[cur].lab,bgLab)>13)continue;
+      seen.add(cur);px[cur].empty=true;
+      var cx=cur%W,cy=Math.floor(cur/W);
+      if(cx>0)stack.push(cur-1);if(cx<W-1)stack.push(cur+1);
+      if(cy>0)stack.push(cur-W);if(cy<H-1)stack.push(cur+W);
     }
   }
-  if(touched) Audio8.sizzle(clamp(touched/14,.3,1));
-  if(touched) updateBeadUI();
+  var solid=px.filter(function(p){return !p.empty;});
+  if(!solid.length){setStatus("转换结果是空的","关掉去背景/保留透明再试");return;}
+  /* k-means (Lab) 控制颜色数，再映射到色卡 */
+  var K=Math.min(maxColors,solid.length);
+  var centers=[];
+  for(var k=0;k<K;k++)centers.push(solid[Math.floor(k*solid.length/K)].lab.slice());
+  for(var iter=0;iter<14;iter++){
+    var sums=centers.map(function(){return [0,0,0,0];});
+    solid.forEach(function(p){
+      var bi=0,bd=1e18;
+      centers.forEach(function(c,ci){
+        var d=(p.lab[0]-c[0])*(p.lab[0]-c[0])+(p.lab[1]-c[1])*(p.lab[1]-c[1])+(p.lab[2]-c[2])*(p.lab[2]-c[2]);
+        if(d<bd){bd=d;bi=ci;}
+      });
+      sums[bi][0]+=p.lab[0];sums[bi][1]+=p.lab[1];sums[bi][2]+=p.lab[2];sums[bi][3]++;
+    });
+    centers=sums.map(function(s,ci){return s[3]?[s[0]/s[3],s[1]/s[3],s[2]/s[3]]:centers[ci];});
+  }
+  var chosen=[];
+  centers.forEach(function(c){
+    var n=nearestPalette(c);
+    if(chosen.indexOf(n.idx)<0)chosen.push(n.idx);
+  });
+  pushUndo();newGrid(W,H,false);S.guide=null;S.guideName="";
+  S.name="导入作品";$("workName").value=S.name;
+  if($("optDither").checked){
+    var err=new Float32Array(W*H*3);
+    for(var yy=0;yy<H;yy++)for(var xx=0;xx<W;xx++){
+      var ii=yy*W+xx,p=px[ii];if(p.empty)continue;
+      var rr=clamp(p.r+err[ii*3],0,255),gg=clamp(p.g+err[ii*3+1],0,255),bb=clamp(p.b+err[ii*3+2],0,255);
+      var pick=nearestPalette(rgbLab(rr,gg,bb),chosen).idx;
+      S.cells[ii]=pick;
+      var pc=PALETTE[pick].rgb;
+      var er=rr-pc[0],eg=gg-pc[1],eb=bb-pc[2];
+      [[1,0,7/16],[-1,1,3/16],[0,1,5/16],[1,1,1/16]].forEach(function(d){
+        var nx=xx+d[0],ny=yy+d[1];if(nx<0||nx>=W||ny>=H)return;
+        var ni=(ny*W+nx)*3;
+        err[ni]+=er*d[2];err[ni+1]+=eg*d[2];err[ni+2]+=eb*d[2];
+      });
+    }
+  }else{
+    px.forEach(function(p,i){if(!p.empty)S.cells[i]=nearestPalette(p.lab,chosen).idx;});
+  }
+  $("impInfo").textContent="已转换："+W+"×"+H+" · 用了 "+materialCounts().length+" 种色卡颜色（上限 "+maxColors+
+    "）· Lab/CIEDE2000 匹配。改参数会自动重新生成。";
+}
+function detectPeriod(proj){
+  /* 自相关找格线周期 */
+  var n=proj.length,mean=0;
+  proj.forEach(function(v){mean+=v;});mean/=n;
+  var bestLag=0,bestScore=-1,second=0;
+  var minLag=Math.max(6,Math.floor(n/170)),maxLag=Math.floor(n/5);
+  for(var lag=minLag;lag<=maxLag;lag++){
+    var s=0,cnt=0;
+    for(var i=0;i+lag<n;i+=2){s+=(proj[i]-mean)*(proj[i+lag]-mean);cnt++;}
+    s/=cnt;
+    if(s>bestScore){second=bestScore;bestScore=s;bestLag=lag;}
+    else if(s>second)second=s;
+  }
+  return {lag:bestLag,confidence:bestScore>0?clamp(1-second/Math.max(bestScore,1e-9),0,1):0};
+}
+function recognizePattern(){
+  var crop=clamp((parseFloat($("recCrop").value)||0)/100,0,.3);
+  /* 下采样到 ≤640 做投影 */
+  var scale=Math.min(1,640/Math.max(srcImage.width,srcImage.height));
+  var dw=Math.max(40,Math.round(srcImage.width*scale)),dh=Math.max(40,Math.round(srcImage.height*scale));
+  var c=document.createElement("canvas");c.width=dw;c.height=dh;
+  var ctx=c.getContext("2d",{willReadFrequently:true});
+  ctx.drawImage(srcImage,srcImage.width*crop,srcImage.height*crop,
+    srcImage.width*(1-2*crop),srcImage.height*(1-2*crop),0,0,dw,dh);
+  var data=ctx.getImageData(0,0,dw,dh).data;
+  var gray=new Float32Array(dw*dh);
+  for(var i=0;i<dw*dh;i++)gray[i]=(data[i*4]*.299+data[i*4+1]*.587+data[i*4+2]*.114);
+  var projX=new Float32Array(dw),projY=new Float32Array(dh);
+  for(var y=0;y<dh;y++)for(var x=1;x<dw;x++)projX[x]+=Math.abs(gray[y*dw+x]-gray[y*dw+x-1]);
+  for(var y2=1;y2<dh;y2++)for(var x2=0;x2<dw;x2++)projY[y2]+=Math.abs(gray[y2*dw+x2]-gray[(y2-1)*dw+x2]);
+  var px2=detectPeriod(Array.from(projX)),py2=detectPeriod(Array.from(projY));
+  var autoCols=px2.lag?clamp(Math.round(dw/px2.lag),4,160):29;
+  var autoRows=py2.lag?clamp(Math.round(dh/py2.lag),4,160):29;
+  var cols=clamp(parseInt($("recCols").value,10)||autoCols,4,160);
+  var rows=clamp(parseInt($("recRows").value,10)||autoRows,4,160);
+  var conf=Math.round(Math.min(px2.confidence,py2.confidence)*100);
+  /* 采样每格中心 40% 区域平均色（原图分辨率） */
+  var full=document.createElement("canvas");
+  full.width=srcImage.width;full.height=srcImage.height;
+  var fctx=full.getContext("2d",{willReadFrequently:true});
+  fctx.drawImage(srcImage,0,0);
+  var fdata;
+  try{fdata=fctx.getImageData(0,0,full.width,full.height).data;}
+  catch(e){setStatus("图纸读取失败","换一张图试试");return;}
+  var ox=srcImage.width*crop,oy=srcImage.height*crop;
+  var gw=srcImage.width*(1-2*crop)/cols,gh=srcImage.height*(1-2*crop)/rows;
+  pushUndo();newGrid(cols,rows,false);S.guide=null;S.guideName="";
+  S.name="识别图纸";$("workName").value=S.name;
+  var unknown=0;
+  for(var ry=0;ry<rows;ry++)for(var rx=0;rx<cols;rx++){
+    var cx0=ox+(rx+.3)*gw,cx1=ox+(rx+.7)*gw,cy0=oy+(ry+.3)*gh,cy1=oy+(ry+.7)*gh;
+    var sr=0,sg=0,sb=0,n=0,samples=[];
+    var stepX=Math.max(1,(cx1-cx0)/6),stepY=Math.max(1,(cy1-cy0)/6);
+    for(var sy=cy0;sy<cy1;sy+=stepY)for(var sx=cx0;sx<cx1;sx+=stepX){
+      var pxi=(Math.floor(sy)*full.width+Math.floor(sx))*4;
+      sr+=fdata[pxi];sg+=fdata[pxi+1];sb+=fdata[pxi+2];n++;
+      samples.push((fdata[pxi]+fdata[pxi+1]+fdata[pxi+2])/3);
+    }
+    if(!n)continue;
+    var r=sr/n,g=sg/n,b=sb/n;
+    var meanL=samples.reduce(function(a,v){return a+v;},0)/samples.length;
+    var variance=samples.reduce(function(a,v){return a+(v-meanL)*(v-meanL);},0)/samples.length;
+    var lab=rgbLab(r,g,b);
+    var isWhite=lab[0]>93&&Math.hypot(lab[1],lab[2])<7;
+    var ii=ry*cols+rx;
+    if(isWhite&&!$("recWhite").checked)continue; /* 白底当空格 */
+    var near=nearestPalette(lab);
+    if(variance>2600||near.dist>30){
+      S.unknown.add(ii);unknown++;continue; /* 认不准：标记待确认，不乱填 */
+    }
+    S.cells[ii]=near.idx;
+  }
+  $("impInfo").textContent="识别结果："+cols+" 列 × "+rows+" 行"+
+    ($("recCols").value||$("recRows").value?"（手动行列）":"（自动检测，置信度约 "+conf+"%）")+
+    " · "+beadTotal()+" 颗 · "+unknown+" 格待确认（红框 ?，点选颜色补上）。"+
+    (conf<35&&!$("recCols").value?"置信度偏低，建议手动填行列/边距再识别。":"");
 }
 
-/* ----- templates / palette / tools UI ----- */
-function templateThumb(t){
-  var c=document.createElement("canvas"); c.width=c.height=52;
+/* ---------- exports ---------- */
+function downloadBlob(blob,name){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
+}
+function patternCanvas(cellPx){
+  var c=document.createElement("canvas");
+  c.width=S.W*cellPx+40;c.height=S.H*cellPx+40;
   var ctx=c.getContext("2d");
-  if(!t.total){
-    ctx.strokeStyle="rgba(90,85,70,.5)"; ctx.lineWidth=2;
-    ctx.setLineDash([4,4]);
-    ctx.beginPath(); ctx.arc(26,26,17,0,6.29); ctx.stroke();
-    ctx.fillStyle="rgba(90,85,70,.65)"; ctx.font="15px sans-serif";
-    ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText("＋",26,27);
-    return c;
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,c.width,c.height);
+  ctx.font="10px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  for(var y=0;y<S.H;y++)for(var x=0;x<S.W;x++){
+    var v=S.cells[idx(x,y)],px=20+x*cellPx,py=20+y*cellPx;
+    if(v>=0){
+      ctx.fillStyle=PALETTE[v].hex;ctx.fillRect(px,py,cellPx,cellPx);
+      if(cellPx>=20){
+        ctx.fillStyle=PALETTE[v].lab[0]>62?"rgba(44,42,38,.8)":"rgba(255,255,255,.9)";
+        ctx.font="600 "+Math.min(11,cellPx*.36)+"px sans-serif";
+        ctx.fillText(PALETTE[v].code,px+cellPx/2,py+cellPx/2);
+      }
+    }
+    ctx.strokeStyle="rgba(70,65,55,.25)";ctx.lineWidth=1;
+    ctx.strokeRect(px+.5,py+.5,cellPx,cellPx);
   }
-  var minX=99,minY=99,maxX=-1,maxY=-1;
-  for(var k in t.cells){
-    var xy=k.split(",");
-    minX=Math.min(minX,+xy[0]); maxX=Math.max(maxX,+xy[0]);
-    minY=Math.min(minY,+xy[1]); maxY=Math.max(maxY,+xy[1]);
-  }
-  var w=maxX-minX+1,h=maxY-minY+1,cell=46/Math.max(w,h);
-  var ox=(52-w*cell)/2, oy=(52-h*cell)/2;
-  for(var k2 in t.cells){
-    var xy2=k2.split(",");
-    ctx.beginPath();
-    ctx.arc(ox+(+xy2[0]-minX+.5)*cell,oy+(+xy2[1]-minY+.5)*cell,cell*.46,0,6.29);
-    ctx.fillStyle=t.cells[k2]; ctx.fill();
-  }
+  ctx.fillStyle="#7d7a70";ctx.font="10px sans-serif";
+  for(var nx=0;nx<S.W;nx+=5)ctx.fillText(String(nx+1),20+(nx+.5)*cellPx,10);
+  for(var ny=0;ny<S.H;ny+=5)ctx.fillText(String(ny+1),10,20+(ny+.5)*cellPx);
   return c;
 }
-var tplNav=document.getElementById("beadTemplates");
-var tplBtns={};
-BEAD_TEMPLATES.forEach(function(t){
-  var b=document.createElement("button");
-  b.appendChild(templateThumb(t));
-  b.appendChild(document.createTextNode(t.name));
-  b.setAttribute("aria-pressed",t===bead.template?"true":"false");
-  b.addEventListener("click",function(){
-    Audio8.ensure();
-    if(bead.phase==="ironing"||bead.phase==="peeling") return;
-    if(bead.template!==t&&beadCount()>0) snapshot();
-    bead.template=t;
-    if(bead.phase==="done") bead.phase="placing";
-    for(var id in tplBtns) tplBtns[id].setAttribute("aria-pressed",id===t.id?"true":"false");
-    /* suggest the template's main colour */
-    var counts={};
-    for(var k in t.cells) counts[t.cells[k]]=(counts[t.cells[k]]||0)+1;
-    var best=null,bn=0;
-    for(var c in counts) if(counts[c]>bn){bn=counts[c];best=c;}
-    if(best) selectColor(best);
-    Audio8.bead(false);
-    updateBeadUI();
+$("expPng").addEventListener("click",function(){
+  var cell=S.W>80?14:(S.W>48?20:28);
+  patternCanvas(cell).toBlob(function(b){downloadBlob(b,S.name+"-图纸.png");},"image/png");
+});
+$("expList").addEventListener("click",function(){
+  var total=beadTotal(),lines=["编号,名称,HEX,数量,占比"];
+  materialCounts().forEach(function(m){
+    var c=PALETTE[m.idx];
+    lines.push([c.code,c.name,c.hex,m.n,(m.n/total*100).toFixed(1)+"%"].join(","));
   });
-  tplNav.appendChild(b);
-  tplBtns[t.id]=b;
+  lines.push("总计,,,"+total+",100%");
+  lines.push("尺寸(按5mm豆估算),"+(S.W*.5).toFixed(1)+" x "+(S.H*.5).toFixed(1)+" cm,,,");
+  downloadBlob(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}),S.name+"-材料清单.csv");
 });
-var paletteEl=document.getElementById("palette");
-var colorBtns={};
-function selectColor(hex){
-  bead.color=hex;
-  bead.tool="place";
-  document.getElementById("toolPlace").setAttribute("aria-pressed","true");
-  document.getElementById("toolErase").setAttribute("aria-pressed","false");
-  BEAD_COLORS.forEach(function(c){
-    if(colorBtns[c[0]]) colorBtns[c[0]].setAttribute("aria-pressed",c[0]===hex?"true":"false");
-    if(c[0]===hex) document.getElementById("colorName").textContent=c[1];
-  });
-}
-BEAD_COLORS.forEach(function(c){
-  var b=document.createElement("button");
-  b.style.background="radial-gradient(circle at 35% 30%,"+shade(c[0],1.25)+","+c[0]+" 55%,"+shade(c[0],.75)+")";
-  b.title=c[1]; b.setAttribute("aria-label",c[1]);
-  b.setAttribute("aria-pressed",c[0]===bead.color?"true":"false");
-  b.addEventListener("click",function(){ Audio8.ensure(); selectColor(c[0]); Audio8.bead(false); });
-  paletteEl.appendChild(b);
-  colorBtns[c[0]]=b;
+$("expJson").addEventListener("click",function(){
+  var d=serialize();
+  d.palette=materialCounts().map(function(m){var c=PALETTE[m.idx];
+    return {brand:c.brand,series:c.series,code:c.code,name:c.name,hex:c.hex,rgb:c.rgb,lab:c.lab,count:m.n};});
+  d.exportedAt=new Date().toISOString();
+  downloadBlob(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),S.name+".json");
 });
-document.getElementById("toolPlace").addEventListener("click",function(){ selectColor(bead.color); });
-document.getElementById("toolErase").addEventListener("click",function(){
-  bead.tool="erase";
-  this.setAttribute("aria-pressed","true");
-  document.getElementById("toolPlace").setAttribute("aria-pressed","false");
-});
-undoBtn.addEventListener("click",function(){
-  if(!bead.history.length||bead.phase!=="placing") return;
-  bead.cells=JSON.parse(bead.history.pop());
-  Audio8.bead(true);
-  updateBeadUI();
-});
-document.getElementById("clearBtn").addEventListener("click",function(){
-  if(bead.phase!=="placing"||!beadCount()) return;
-  snapshot();
-  bead.cells={};
-  Audio8.bead(true);
-  updateBeadUI();
-});
-ironBtn.addEventListener("click",function(){
-  Audio8.ensure();
-  if(bead.phase!=="placing"||beadCount()<4) return;
-  bead.phase="ironing";
-  bead.iron.x=.5; bead.iron.y=.4; bead.iron.seen=true; bead.iron.down=false;
-  Audio8.sizzle(.7);
-  updateBeadUI();
-});
-peelBtn.addEventListener("click",function(){
-  Audio8.ensure();
-  if(bead.phase!=="ironing"||meltRatio()<.85) return;
-  bead.phase="peeling";
-  bead.peelT=performance.now();
-  Audio8.peel();
-  if(navigator.vibrate) navigator.vibrate([12,40,18]);
-  peelBtn.disabled=true;
-});
-againBtn.addEventListener("click",function(){
-  Audio8.ensure();
-  if(bead.phase==="placing"&&beadCount()) snapshot();
-  bead.cells={}; bead.phase="placing";
-  Audio8.bead(false);
-  updateBeadUI();
+$("expPrint").addEventListener("click",function(){
+  var img=patternCanvas(S.W>64?16:24).toDataURL("image/png");
+  var rows=materialCounts().map(function(m){var c=PALETTE[m.idx];
+    return "<tr><td>"+c.code+"</td><td>"+escHtml(c.name)+"</td><td>"+c.hex+"</td><td>"+m.n+" 颗</td></tr>";}).join("");
+  var html="<!doctype html><html lang=zh-CN><head><meta charset=utf-8><title>"+escHtml(S.name)+
+    " 拼豆图纸</title><style>body{font-family:sans-serif;margin:24px;color:#2c2a26}img{max-width:100%}"+
+    "table{border-collapse:collapse;margin-top:16px}td,th{border:1px solid #ccc;padding:5px 12px}</style></head><body><h2>"+
+    escHtml(S.name)+" · "+S.W+"×"+S.H+"</h2><p>共 "+beadTotal()+" 颗 · 约 "+(S.W*.5).toFixed(1)+"×"+(S.H*.5).toFixed(1)+
+    " cm（5mm 豆估算）</p><img src=\""+img+"\"><table><tr><th>编号</th><th>名称</th><th>HEX</th><th>数量</th></tr>"+
+    rows+"</table><p>用浏览器打开本文件后打印或另存为 PDF。</p></body></html>";
+  downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),S.name+"-打印图纸.html");
+  setStatus("打印图纸页已下载","浏览器打开后可打印 / 存 PDF");
 });
 
-/* ----- collection (localStorage) ----- */
+/* ---------- save: IndexedDB + autosave + old collection ---------- */
 var COLLECTION_KEY="crunchy-lab-bead-collection-v1";
-function loadCollection(){
-  try{ return JSON.parse(localStorage.getItem(COLLECTION_KEY)||"[]"); }
-  catch(e){ return []; }
-}
-function saveCollection(list){
-  try{ localStorage.setItem(COLLECTION_KEY,JSON.stringify(list.slice(0,24))); }
-  catch(e){ /* storage full/blocked: piece still shown this session */ }
-}
-function pieceThumb(cells){
-  var c=document.createElement("canvas"); c.width=c.height=260;
+function loadCollection(){try{return JSON.parse(localStorage.getItem(COLLECTION_KEY)||"[]");}catch(e){return [];}}
+function pieceThumb(){
+  var c=document.createElement("canvas");c.width=c.height=260;
   var ctx=c.getContext("2d");
-  ctx.fillStyle="#eceade"; ctx.fillRect(0,0,260,260);
-  var minX=99,minY=99,maxX=-1,maxY=-1;
-  for(var k in cells){
-    var xy=k.split(",");
-    minX=Math.min(minX,+xy[0]); maxX=Math.max(maxX,+xy[0]);
-    minY=Math.min(minY,+xy[1]); maxY=Math.max(maxY,+xy[1]);
-  }
-  var w=maxX-minX+1,h=maxY-minY+1,cell=228/Math.max(w,h);
-  var ox=(260-w*cell)/2, oy=(260-h*cell)/2;
-  ctx.lineCap="round";
-  for(var k2 in cells){
-    var xy2=k2.split(","), bx=+xy2[0], by=+xy2[1];
-    [[1,0],[0,1]].forEach(function(d){
-      var nb=cells[beadKey(bx+d[0],by+d[1])];
-      if(!nb) return;
-      ctx.beginPath();
-      ctx.moveTo(ox+(bx-minX+.5)*cell,oy+(by-minY+.5)*cell);
-      ctx.lineTo(ox+(bx+d[0]-minX+.5)*cell,oy+(by+d[1]-minY+.5)*cell);
-      ctx.strokeStyle=cells[k2].color; ctx.lineWidth=cell*.8; ctx.stroke();
-    });
-  }
-  for(var k3 in cells){
-    var xy3=k3.split(",");
-    drawBeadShape(ctx,ox+(+xy3[0]-minX+.5)*cell,oy+(+xy3[1]-minY+.5)*cell,
-      cell*.47,cells[k3].color,1,1);
-  }
+  ctx.fillStyle="#eceade";ctx.fillRect(0,0,260,260);
+  var bb=occupiedBBox();if(!bb)return c.toDataURL("image/png");
+  var w=bb.maxX-bb.minX+1,h=bb.maxY-bb.minY+1;
+  var cell=228/Math.max(w,h);
+  var g={cell:cell,ox:(260-w*cell)/2-bb.minX*cell,oy:(260-h*cell)/2-bb.minY*cell,cw:260,ch:260};
+  drawArt(ctx,g,Math.max(avgMelt(),.85),performance.now());
   return c.toDataURL("image/png");
 }
-var modal=document.getElementById("beadModal");
-var modalIndex=-1;
-function renderCollection(){
-  var row=document.getElementById("collectionRow");
+function addToCollection(name,count,thumb){
   var list=loadCollection();
+  list.unshift({name:name,count:count,at:Date.now(),thumb:thumb});
+  try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(list.slice(0,24)));}catch(e){}
+  renderCollection();
+}
+var modal=$("beadModal"),modalIndex=-1;
+function renderCollection(){
+  var row=$("collectionRow"),list=loadCollection();
   row.innerHTML="";
   if(!list.length){
-    var d=document.createElement("div");
-    d.className="empty";
-    d.textContent="还没有收藏 · 拼好熨烫揭下，第一件就放这里";
-    row.appendChild(d);
-    return;
+    var d=document.createElement("div");d.className="empty";
+    d.textContent="还没有收藏 · 熨烫冷却后成品会放这里";
+    row.appendChild(d);return;
   }
   list.forEach(function(item,i){
     var b=document.createElement("button");
-    var img=document.createElement("img");
-    img.src=item.thumb; img.alt=item.name+"拼豆成品";
-    var sp=document.createElement("span");
-    sp.textContent=item.name;
-    b.appendChild(img); b.appendChild(sp);
+    var img=document.createElement("img");img.src=item.thumb;img.alt=item.name+"拼豆成品";
+    var sp=document.createElement("span");sp.textContent=item.name;
+    b.appendChild(img);b.appendChild(sp);
     b.addEventListener("click",function(){
       modalIndex=i;
-      document.getElementById("modalImg").src=item.thumb;
-      document.getElementById("modalTitle").textContent=item.name;
-      document.getElementById("modalMeta").textContent=
-        item.count+" 颗豆 · "+new Date(item.at).toLocaleDateString("zh-CN");
+      $("modalImg").src=item.thumb;
+      $("modalTitle").textContent=item.name;
+      $("modalMeta").textContent=item.count+" 颗豆 · "+new Date(item.at).toLocaleDateString("zh-CN");
       modal.classList.add("open");
     });
     row.appendChild(b);
   });
 }
-document.getElementById("modalClose").addEventListener("click",function(){ modal.classList.remove("open"); });
-modal.addEventListener("click",function(e){ if(e.target===modal) modal.classList.remove("open"); });
-document.getElementById("modalDelete").addEventListener("click",function(){
+$("modalClose").addEventListener("click",function(){modal.classList.remove("open");});
+modal.addEventListener("click",function(e){if(e.target===modal)modal.classList.remove("open");});
+$("modalDelete").addEventListener("click",function(){
   var list=loadCollection();
-  if(modalIndex>=0&&modalIndex<list.length) list.splice(modalIndex,1);
-  saveCollection(list);
-  modal.classList.remove("open");
-  renderCollection();
-  Audio8.bead(true);
+  if(modalIndex>=0&&modalIndex<list.length)list.splice(modalIndex,1);
+  try{localStorage.setItem(COLLECTION_KEY,JSON.stringify(list));}catch(e){}
+  modal.classList.remove("open");renderCollection();Audio8.bead(true);
 });
-function finishPeel(){
-  var item={
-    name:bead.template.total?bead.template.name:"自由拼",
-    count:beadCount(), at:Date.now(),
-    thumb:pieceThumb(bead.cells)
-  };
-  var list=loadCollection();
-  list.unshift(item);
-  saveCollection(list);
-  renderCollection();
-  bead.cells={};
-  bead.history=[];
-  bead.phase="done";
-  updateBeadUI();
+var autosaveTimer=null;
+function scheduleAutosave(){
+  clearTimeout(autosaveTimer);
+  autosaveTimer=setTimeout(function(){
+    try{localStorage.setItem("bead-studio-autosave-v1",JSON.stringify(serialize()));}catch(e){}
+  },600);
+}
+function idb(){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error("no idb"));return;}
+    var req=indexedDB.open("bead-studio",1);
+    req.onupgradeneeded=function(){req.result.createObjectStore("works",{keyPath:"id"});};
+    req.onsuccess=function(){resolve(req.result);};
+    req.onerror=function(){reject(req.error);};
+  });
+}
+function idbTx(mode,fn){
+  return idb().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction("works",mode),store=tx.objectStore("works");
+      var out=fn(store);
+      tx.oncomplete=function(){resolve(out&&out.result!==undefined?out.result:out);};
+      tx.onerror=function(){reject(tx.error);};
+    });
+  });
+}
+function saveWork(){
+  Audio8.ensure();
+  S.name=$("workName").value.trim()||S.name||"我的拼豆";
+  var work={id:"w"+Date.now(),name:S.name,at:Date.now(),data:serialize(),thumb:pieceThumb()};
+  idbTx("readwrite",function(store){return store.put(work);})
+    .then(function(){setStatus("已保存「"+S.name+"」","刷新页面也能在作品列表打开");renderWorks();})
+    .catch(function(){
+      try{
+        var list=JSON.parse(localStorage.getItem("bead-studio-works-v1")||"[]");
+        list.unshift(work);
+        localStorage.setItem("bead-studio-works-v1",JSON.stringify(list.slice(0,12)));
+        setStatus("已保存「"+S.name+"」（本地兜底）","");renderWorks();
+      }catch(e){setStatus("保存失败","浏览器存储空间不足"); }
+    });
+  Audio8.bead(false);
+}
+$("saveWork").addEventListener("click",saveWork);
+$("saveWork2").addEventListener("click",saveWork);
+function renderWorks(){
+  var row=$("worksRow");
+  function draw(list){
+    row.innerHTML="";
+    if(!list.length){
+      var d=document.createElement("div");d.className="empty";
+      d.textContent="还没有保存的作品";
+      row.appendChild(d);return;
+    }
+    list.sort(function(a,b){return b.at-a.at;});
+    list.forEach(function(work){
+      var div=document.createElement("div");div.className="work";
+      var img=document.createElement("img");img.src=work.thumb;img.alt=work.name;
+      var sp=document.createElement("span");sp.textContent=work.name;
+      var open=document.createElement("button");open.textContent="打开";
+      var del=document.createElement("button");del.textContent="删除";
+      open.addEventListener("click",function(){
+        pushUndo();deserialize(work.data);setStage("edit");
+        setStatus("已打开「"+work.name+"」",new Date(work.at).toLocaleString("zh-CN"));
+      });
+      del.addEventListener("click",function(){
+        idbTx("readwrite",function(store){return store.delete(work.id);})
+          .then(renderWorks).catch(function(){renderWorks();});
+        try{
+          var l=JSON.parse(localStorage.getItem("bead-studio-works-v1")||"[]")
+            .filter(function(w){return w.id!==work.id;});
+          localStorage.setItem("bead-studio-works-v1",JSON.stringify(l));
+        }catch(e){}
+      });
+      div.appendChild(img);div.appendChild(sp);div.appendChild(open);div.appendChild(del);
+      row.appendChild(div);
+    });
+  }
+  idbTx("readonly",function(store){return store.getAll();})
+    .then(function(list){draw(list||[]);})
+    .catch(function(){
+      try{draw(JSON.parse(localStorage.getItem("bead-studio-works-v1")||"[]"));}
+      catch(e){draw([]);}
+    });
 }
 
-/* bead render loop: only while bead mode is on screen */
-var beadModeOn=false, beadLastT=performance.now();
+/* ---------- render loop & channel switching ---------- */
+var beadModeOn=false,beadLastT=performance.now();
 function beadTick(now){
-  if(!beadModeOn) return;
+  if(!beadModeOn)return;
   requestAnimationFrame(beadTick);
-  var dt=Math.min(.05,(now-beadLastT)/1000); beadLastT=now;
+  var dt=Math.min(.05,(now-beadLastT)/1000);beadLastT=now;
+  autoIronStep(dt);
   applyHeat(dt);
-  drawBoard(now);
-  if(bead.phase==="peeling"&&now-bead.peelT>1200) finishPeel();
+  if(S.peel>=0){
+    S.peel+=dt/1.5;S.dirty=true;
+    if(S.peel>=1)finishCooling();
+  }
+  var animating=S.stage==="iron"||S.peel>=0;
+  if(S.dirty||animating){drawBoard(now);S.dirty=false;}
 }
-
-/* ----- mode switching: each mode keeps its own state ----- */
-var squeezeView=document.getElementById("squeezeView");
-var beadView=document.getElementById("beadView");
+var squeezeView=$("squeezeView"),beadView=$("beadView");
 function setMode(beadOn){
   Audio8.ensure();
   beadModeOn=beadOn;
   squeezeView.hidden=beadOn;
   beadView.hidden=!beadOn;
-  document.getElementById("modeSqueeze").setAttribute("aria-pressed",beadOn?"false":"true");
-  document.getElementById("modeBead").setAttribute("aria-pressed",beadOn?"true":"false");
+  $("modeSqueeze").setAttribute("aria-pressed",beadOn?"false":"true");
+  $("modeBead").setAttribute("aria-pressed",beadOn?"true":"false");
+  document.querySelector(".brand p").firstChild.textContent=
+    beadOn?"BEAD STUDIO · 拼豆创作 ":"真实脆皮捏捏 · ";
   if(beadOn){
-    beadLastT=performance.now();
+    beadLastT=performance.now();S.dirty=true;
     requestAnimationFrame(beadTick);
-    updateBeadUI();
+    buildPalette();updateStudioUI();
   }else{
     resize();
   }
 }
-document.getElementById("modeSqueeze").addEventListener("click",function(){ setMode(false); });
-document.getElementById("modeBead").addEventListener("click",function(){ setMode(true); });
-renderCollection();
-updateBeadUI();
+$("modeSqueeze").addEventListener("click",function(){setMode(false);});
+$("modeBead").addEventListener("click",function(){setMode(true);});
+
+/* 次要功能折叠：默认收起，点标题行箭头展开/收起 */
+function closeFolds(){
+  document.querySelectorAll(".fold.open").forEach(function(f){
+    f.classList.remove("open");
+    var h=f.querySelector(".fold-head");if(h)h.setAttribute("aria-expanded","false");
+  });
+}
+document.querySelectorAll(".fold-head").forEach(function(h){
+  h.addEventListener("click",function(){
+    var open=h.parentNode.classList.toggle("open");
+    h.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
+
+/* init: restore autosave or strawberry guide */
+(function initStudio(){
+  buildPalette();renderCollection();renderWorks();
+  var restored=false;
+  try{
+    var raw=localStorage.getItem("bead-studio-autosave-v1");
+    if(raw){
+      var d=JSON.parse(raw);
+      if(d&&d.cells&&d.cells.some(function(v){return v>=0;})){
+        deserialize(d);restored=true;
+        setStatus("已恢复上次的画布",S.W+"×"+S.H+" · "+beadTotal()+" 颗");
+      }
+    }
+  }catch(e){}
+  if(!restored){
+    S.guide=rowsToGuide(TEMPLATES[0].rows,24,24);
+    S.guideName="草莓";S.name="草莓";$("workName").value="草莓";
+    selectColor(12);
+  }
+  fitCam();updateStudioUI();
+})();
 
 
 /* ---------- resize & loop ---------- */
